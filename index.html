@@ -50,6 +50,20 @@
       color: #475569;
       border-color: #cbd5e1;
     }
+
+    .lang-btn-active {
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .lang-btn-inactive {
+      background-color: transparent;
+      color: #94a3b8;
+    }
+
+    .lang-btn-inactive:hover {
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-slate-900">
@@ -69,28 +83,52 @@
       </a>
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-        <a href="#beranda" class="transition hover:text-white">Beranda</a>
-        <a href="#tentang" class="transition hover:text-white">Tentang</a>
-        <a href="#layanan" class="transition hover:text-white">Layanan</a>
-        <a href="#portofolio" class="transition hover:text-white">Portofolio</a>
-        <a href="#keunggulan" class="transition hover:text-white">Keunggulan</a>
-        <a href="#kontak" class="transition hover:text-white">Kontak</a>
+        <a href="#beranda" class="transition hover:text-white" data-i18n="nav.home">Beranda</a>
+        <a href="#tentang" class="transition hover:text-white" data-i18n="nav.about">Tentang</a>
+        <a href="#layanan" class="transition hover:text-white" data-i18n="nav.services">Layanan</a>
+        <a href="#portofolio" class="transition hover:text-white" data-i18n="nav.portfolio">Portofolio</a>
+        <a href="#keunggulan" class="transition hover:text-white" data-i18n="nav.advantages">Keunggulan</a>
+        <a href="#kontak" class="transition hover:text-white" data-i18n="nav.contact">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div
+          class="inline-flex items-center rounded-lg border border-slate-700/80 bg-slate-900/70 p-0.5 text-xs font-semibold"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            type="button"
+            data-lang-btn="id"
+            aria-pressed="true"
+            class="lang-btn lang-btn-active rounded-md px-2 py-1 transition"
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            data-lang-btn="en"
+            aria-pressed="false"
+            class="lang-btn lang-btn-inactive rounded-md px-2 py-1 transition"
+          >
+            EN
+          </button>
+        </div>
         <a
           href="https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20lihat%20dari%20website.%20Mau%20konsultasi%20soal%20pembuatan%20sistem%2Fweb%20app%20untuk%20usaha%20saya."
           target="_blank"
           rel="noopener noreferrer"
+          data-i18n-href="links.wa"
           class="hidden items-center gap-2 rounded-lg bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 sm:inline-flex"
         >
-          <span>Chat WhatsApp</span>
+          <span data-i18n="nav.cta">Chat WhatsApp</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <button
           id="mobile-menu-btn"
           type="button"
           aria-label="Buka menu navigasi"
+          data-i18n-aria="nav.menuAria"
           aria-expanded="false"
           class="inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-200 transition hover:border-sky-400 hover:text-white md:hidden"
         >
@@ -104,16 +142,18 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#0b192c] px-4 pb-4 pt-2 md:hidden">
       <div class="flex flex-col gap-2 text-sm font-medium text-slate-200">
-        <a href="#beranda" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Beranda</a>
-        <a href="#tentang" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Tentang</a>
-        <a href="#layanan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Layanan</a>
-        <a href="#portofolio" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Portofolio</a>
-        <a href="#keunggulan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Keunggulan</a>
-        <a href="#kontak" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800">Kontak</a>
+        <a href="#beranda" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.home">Beranda</a>
+        <a href="#tentang" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.about">Tentang</a>
+        <a href="#layanan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.services">Layanan</a>
+        <a href="#portofolio" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.portfolio">Portofolio</a>
+        <a href="#keunggulan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.advantages">Keunggulan</a>
+        <a href="#kontak" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.contact">Kontak</a>
         <a
           href="https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20lihat%20dari%20website.%20Mau%20konsultasi%20soal%20pembuatan%20sistem%2Fweb%20app%20untuk%20usaha%20saya."
           target="_blank"
           rel="noopener noreferrer"
+          data-i18n-href="links.wa"
+          data-i18n-html="nav.mobileCta"
           class="mt-1 inline-flex items-center justify-center rounded-lg bg-sky-400 px-4 py-2.5 font-semibold text-slate-950 hover:bg-sky-300"
         >
           Konsultasi Gratis via WA &rarr;
@@ -131,12 +171,12 @@
           Freelance Software Engineering
         </div>
 
-        <h1 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+        <h1 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl" data-i18n-html="hero.title">
           Ganti Kerja Manual Bisnis Jadi
           <span class="text-sky-400">Aplikasi Web Custom</span> &amp; Otomatis.
         </h1>
 
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n-html="hero.subtitle">
           Layanan software development independen dari <strong class="text-white">BantuUsaha.dev</strong>.
           Membantu UMKM, bisnis lokal, dan tim operasional menggantikan rekap berulang di chat &amp; Excel menjadi sistem web andal <strong class="text-sky-300">tanpa biaya langganan bulanan</strong>.
         </p>
@@ -146,13 +186,15 @@
             href="https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20lihat%20dari%20website.%20Mau%20konsultasi%20soal%20pembuatan%20sistem%2Fweb%20app%20untuk%20usaha%20saya."
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n-href="links.wa"
             class="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300"
           >
-            <span>Konsultasi Gratis via WA</span>
+            <span data-i18n="hero.ctaPrimary">Konsultasi Gratis via WA</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a
             href="#portofolio"
+            data-i18n="hero.ctaSecondary"
             class="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900/50 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300"
           >
             Lihat Studi Kasus
@@ -161,7 +203,7 @@
 
         <div class="mt-8 flex flex-wrap gap-2.5 text-xs font-medium text-slate-300">
           <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 py-1.5">
-            <span class="text-sky-400">&#10003;</span> Rp 0 Langganan Bulanan
+            <span class="text-sky-400">&#10003;</span> <span data-i18n="hero.pillFee">Rp 0 Langganan Bulanan</span>
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 py-1.5">
             <span class="text-sky-400">&#10003;</span> Cloud, LAN / Offline &amp; QR Kiosk
@@ -195,7 +237,7 @@
 
 <span class="text-fuchsia-400">const</span> <span class="text-sky-300">system</span> = <span class="text-fuchsia-400">new</span> <span class="text-sky-300">WorkflowEngine</span>({
   studio: <span class="text-emerald-300">'BantuUsaha.dev'</span>,
-  monthlySubscriptionFees: <span class="text-amber-300">0</span>, <span class="text-slate-500">// Rp 0 / bulan</span>
+  monthlySubscriptionFees: <span class="text-amber-300">0</span>, <span class="text-slate-500" data-i18n="hero.codeFeeComment">// Rp 0 / bulan</span>
   stack: [<span class="text-emerald-300">'FastAPI'</span>, <span class="text-emerald-300">'React'</span>, <span class="text-emerald-300">'PostgreSQL'</span>],
   modes: [<span class="text-emerald-300">'Cloud'</span>, <span class="text-emerald-300">'LAN / Offline'</span>, <span class="text-emerald-300">'QR Kiosk'</span>]
 });
@@ -214,16 +256,16 @@
   <section id="tentang" class="bg-white py-16 sm:py-20">
     <div class="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
       <div class="lg:col-span-6">
-        <div class="inline-flex items-center gap-2 rounded-md border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">
+        <div class="inline-flex items-center gap-2 rounded-md border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700" data-i18n="about.badge">
           Pendekatan Rekayasa Solutif
         </div>
-        <h2 class="mt-4 font-display text-2xl font-extrabold leading-snug text-slate-900 sm:text-3xl">
+        <h2 class="mt-4 font-display text-2xl font-extrabold leading-snug text-slate-900 sm:text-3xl" data-i18n="about.title">
           Aplikasi Web Berkelanjutan Tanpa Beban Langganan Bulanan
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-slate-600">
+        <p class="mt-4 text-base leading-relaxed text-slate-600" data-i18n-html="about.p1">
           <strong>BantuUsaha.dev</strong> adalah layanan pengembangan perangkat lunak custom yang berfokus membantu bisnis lokal, UMKM, dan tim operasional memangkas proses manual yang membuang waktu dan rawan salah input.
         </p>
-        <p class="mt-3 text-base leading-relaxed text-slate-600">
+        <p class="mt-3 text-base leading-relaxed text-slate-600" data-i18n="about.p2">
           Dengan fokus pada keandalan sistem dan kesederhanaan UX untuk staf non-teknis, solusi yang dibangun siap dipakai jangka panjang—tanpa biaya lisensi per pengguna yang terus membengkak.
         </p>
 
@@ -270,8 +312,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="font-display text-base font-bold text-slate-900">Reliability (Keandalan)</h3>
-              <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="about.pillar1Title">Reliability (Keandalan)</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600" data-i18n="about.pillar1Desc">
                 Sistem dibangun dengan arsitektur modular, database relasional terstruktur, dan pengujian otomatis (Pytest &amp; Playwright) agar operasional berjalan stabil.
               </p>
             </div>
@@ -286,8 +328,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="font-display text-base font-bold text-slate-900">Customization (Kustomisasi Presisi)</h3>
-              <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="about.pillar2Title">Customization (Kustomisasi Presisi)</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600" data-i18n="about.pillar2Desc">
                 Perangkat lunak dirancang mengikuti alur kerja unik bisnis Anda—mulai dari alur QR cetak langsung ke printer Windows hingga sistem admin berbasis role.
               </p>
             </div>
@@ -302,8 +344,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="font-display text-base font-bold text-slate-900">Operational Efficiency (Efisiensi Operasional)</h3>
-              <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="about.pillar3Title">Operational Efficiency (Efisiensi Operasional)</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600" data-i18n="about.pillar3Desc">
                 Memangkas pekerjaan copy-paste harian dengan mengonsolidasikan data tersebar dari chat dan Excel menjadi dashboard terpusat dan dokumen PDF otomatis.
               </p>
             </div>
@@ -317,13 +359,13 @@
   <section id="layanan" class="border-y border-slate-200 bg-[#f4f8fb] py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="inline-flex items-center rounded-md border border-sky-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">
+        <span class="inline-flex items-center rounded-md border border-sky-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700" data-i18n="services.badge">
           Solusi Perangkat Lunak
         </span>
-        <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl" data-i18n="services.title">
           Produk &amp; Layanan Pengembangan Custom
         </h2>
-        <p class="mt-3 text-base text-slate-600">
+        <p class="mt-3 text-base text-slate-600" data-i18n="services.subtitle">
           Aplikasi web yang dirancang khusus memecahkan hambatan operasional bisnis tanpa ketergantungan template pasaran.
         </p>
       </div>
@@ -340,14 +382,14 @@
               </svg>
             </div>
           </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Sistem Kiosk &amp; Alur QR Lokal</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <h3 class="mt-4 font-display text-lg font-bold text-slate-900" data-i18n="services.s1Title">Sistem Kiosk &amp; Alur QR Lokal</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="services.s1Desc">
             Aplikasi web lokal untuk operasional fisik seperti pemilihan &amp; cetak foto mandiri via QR di HP pelanggan, integrasi printer Windows, dan mode offline/LAN.
           </p>
           <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Akses multi-HP via QR (LAN &amp; Tunnel)</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Integrasi cetak langsung ke printer lokal</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Tetap jalan meski internet putus</li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s1B1">Akses multi-HP via QR (LAN &amp; Tunnel)</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s1B2">Integrasi cetak langsung ke printer lokal</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s1B3">Tetap jalan meski internet putus</span></li>
           </ul>
         </div>
 
@@ -361,14 +403,14 @@
               </svg>
             </div>
           </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Dashboard &amp; Otomasi Admin</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <h3 class="mt-4 font-display text-lg font-bold text-slate-900" data-i18n="services.s2Title">Dashboard &amp; Otomasi Admin</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="services.s2Desc">
             Aplikasi internal untuk memangkas input berulang, menyatukan data tersebar dari chat &amp; Excel, serta menghasilkan dokumen laporan atau PDF otomatis.
           </p>
           <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Rekap omzet, stok &amp; status realtime</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Export laporan PDF &amp; Excel otomatis</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Hak akses terpisah owner &amp; staf</li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s2B1">Rekap omzet, stok &amp; status realtime</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s2B2">Export laporan PDF &amp; Excel otomatis</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s2B3">Hak akses terpisah owner &amp; staf</span></li>
           </ul>
         </div>
 
@@ -382,14 +424,14 @@
               </svg>
             </div>
           </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Custom Web App End-to-End</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <h3 class="mt-4 font-display text-lg font-bold text-slate-900" data-i18n="services.s3Title">Custom Web App End-to-End</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="services.s3Desc">
             Pengembangan aplikasi web lengkap dari backend API, database relasional, panel admin berbasis role, hingga deployment dan pengujian otomatis.
           </p>
           <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Python (FastAPI) + React + TypeScript</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> PostgreSQL / SQLite &amp; backup cloud R2</li>
-            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> Source code &amp; data 100% milik klien</li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s3B1">Python (FastAPI) + React + TypeScript</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s3B2">PostgreSQL / SQLite &amp; backup cloud R2</span></li>
+            <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s3B3">Source code &amp; data 100% milik klien</span></li>
           </ul>
         </div>
       </div>
@@ -401,10 +443,10 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <span class="inline-flex items-center rounded-md border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">
+          <span class="inline-flex items-center rounded-md border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700" data-i18n="portfolio.badge">
             Studi Kasus Nyata
           </span>
-          <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl" data-i18n="portfolio.title">
             Sistem yang Sudah Dibangun &amp; Dipakai di Lapangan
           </h2>
         </div>
@@ -437,13 +479,13 @@
             <h3 class="mt-2 font-display text-xl font-extrabold text-slate-900">
               Omah Ndog Self-Photo Studio Print Selection App
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            <p class="mt-3 text-sm leading-relaxed text-slate-600" data-i18n="portfolio.omahDesc">
               Menghilangkan antrean pelanggan yang menumpuk di satu PC studio. Pelanggan cukup scan QR dari HP masing-masing (LAN atau Cloudflare Tunnel), memilih foto &amp; frame dengan live preview, lalu mencetak otomatis 300 DPI ke printer Windows studio.
             </p>
             <ul class="mt-4 space-y-2 text-sm text-slate-700">
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> Multi-device QR selection &amp; mode PC Kiosk</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> Render komposit 300 DPI + integrasi printer Windows</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> Admin Visual Frame Slot Editor (drag/resize/lock)</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.omahB1">Multi-device QR selection &amp; mode PC Kiosk</span></li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.omahB2">Render komposit 300 DPI + integrasi printer Windows</span></li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.omahB3">Admin Visual Frame Slot Editor (drag/resize/lock)</span></li>
             </ul>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="rounded-md bg-white px-2.5 py-1 font-mono-code text-xs text-slate-700 ring-1 ring-slate-200">FastAPI</span>
@@ -457,6 +499,7 @@
                 href="https://github.com/coretail/omah-ndog-project"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n-html="portfolio.viewRepo"
                 class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-700 hover:text-sky-900"
               >
                 Lihat Repository GitHub &rarr;
@@ -471,7 +514,7 @@
                 alt="Tampilan QR Code Handoff Omah Ndog"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.omahCap1">
                 Alur Scan QR ke HP Pelanggan (LAN &amp; Tunnel)
               </figcaption>
             </figure>
@@ -481,7 +524,7 @@
                 alt="Admin Dashboard Visual Frame Slot Editor"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.omahCap2">
                 Admin Dashboard &amp; Visual Frame Slot Editor
               </figcaption>
             </figure>
@@ -491,7 +534,7 @@
                 alt="Live Preview Pemilihan Foto dan Frame Omah Ndog"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.omahCap3">
                 Live Preview Pemilihan Foto &amp; Frame
               </figcaption>
             </figure>
@@ -501,7 +544,7 @@
                 alt="Antrean Cetak Otomatis dan Status Printer Omah Ndog"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.omahCap4">
                 Antrean Cetak Otomatis &amp; Status Printer
               </figcaption>
             </figure>
@@ -514,16 +557,16 @@
         <div class="grid gap-8 lg:grid-cols-12">
           <div class="lg:col-span-5">
             <span class="font-mono-code text-xs font-semibold text-sky-700">B2B INTERNAL PLATFORM · PRODUCTION</span>
-            <h3 class="mt-2 font-display text-xl font-extrabold text-slate-900">
+            <h3 class="mt-2 font-display text-xl font-extrabold text-slate-900" data-i18n="portfolio.dipTitle">
               DIP Automation System (Manufaktur Kosmetik)
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            <p class="mt-3 text-sm leading-relaxed text-slate-600" data-i18n="portfolio.dipDesc">
               Platform web internal yang dibangun dan dipelihara secara mandiri untuk dua perusahaan manufaktur kosmetik. Mengotomasi kalkulasi formula INCI dan penyusunan Dokumen Informasi Produk (DIP) regulasi BPOM.
             </p>
             <ul class="mt-4 space-y-2 text-sm text-slate-700">
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> 25+ tabel relasional PostgreSQL (Supabase) &amp; REST API</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> Formula engine otomatis &amp; checklist dokumen Bab I–IV</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> Role-based access, 6 tema UI, CI/CD &amp; backup R2</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.dipB1">25+ tabel relasional PostgreSQL (Supabase) &amp; REST API</span></li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.dipB2">Formula engine otomatis &amp; checklist dokumen Bab I–IV</span></li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">&#10003;</span> <span data-i18n="portfolio.dipB3">Role-based access, 6 tema UI, CI/CD &amp; backup R2</span></li>
             </ul>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="rounded-md bg-white px-2.5 py-1 font-mono-code text-xs text-slate-700 ring-1 ring-slate-200">Python</span>
@@ -536,6 +579,7 @@
                 href="https://github.com/coretail/dip-automation-system"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n-html="portfolio.viewRepo"
                 class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-700 hover:text-sky-900"
               >
                 Lihat Repository GitHub &rarr;
@@ -550,7 +594,7 @@
                 alt="Dashboard Master Produk DIP Automation System"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.dipCap1">
                 Dashboard Master Produk (Data Staging DEMO)
               </figcaption>
             </figure>
@@ -560,7 +604,7 @@
                 alt="Laporan Otomatis INCI Breakdown"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.dipCap2">
                 Formula Engine &amp; Laporan INCI Breakdown Otomatis
               </figcaption>
             </figure>
@@ -570,7 +614,7 @@
                 alt="Checklist Dokumen DIP Bab I-IV"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.dipCap3">
                 Checklist Dokumen DIP (Bab I&ndash;IV)
               </figcaption>
             </figure>
@@ -580,7 +624,7 @@
                 alt="Master Bahan Baku DIP Automation System"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600">
+              <figcaption class="px-3 py-2 text-xs font-medium text-slate-600" data-i18n="portfolio.dipCap4">
                 Master Bahan Baku (Raw Materials)
               </figcaption>
             </figure>
@@ -594,13 +638,13 @@
   <section id="keunggulan" class="border-t border-slate-200 bg-[#f4f8fb] py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl bg-[#0b192c] p-7 text-white sm:p-10">
-        <span class="inline-flex items-center rounded-md border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+        <span class="inline-flex items-center rounded-md border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300" data-i18n="compare.badge">
           Optimasi Alur Kerja
         </span>
-        <h2 class="mt-3 max-w-2xl font-display text-2xl font-extrabold sm:text-3xl">
+        <h2 class="mt-3 max-w-2xl font-display text-2xl font-extrabold sm:text-3xl" data-i18n="compare.title">
           Mengapa Solusi Custom Lebih Efektif Dibanding SaaS Pasaran?
         </h2>
-        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base" data-i18n="compare.subtitle">
           Banyak tim operasional menghabiskan waktu berharga memindahkan catatan dari chat ke Excel secara manual, atau terbebani biaya langganan SaaS bulanan. BantuUsaha.dev menghadirkan sistem web khusus yang langsung menyelesaikan hambatan tersebut.
         </p>
       </div>
@@ -610,13 +654,13 @@
         <div class="rounded-2xl border border-rose-200 bg-white p-6 shadow-sm">
           <div class="flex items-center gap-2.5">
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-rose-100 text-xs font-bold text-rose-600">!</span>
-            <h3 class="font-display text-base font-bold text-slate-900">Alur Manual &amp; Aplikasi Kaku</h3>
+            <h3 class="font-display text-base font-bold text-slate-900" data-i18n="compare.oldTitle">Alur Manual &amp; Aplikasi Kaku</h3>
           </div>
           <ul class="mt-4 space-y-3 text-sm text-slate-600">
-            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> Data transaksi terfragmentasi di berbagai file Excel dan obrolan chat.</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> Staf melakukan penyalinan data manual berulang yang rentan salah ketik.</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> Biaya langganan bulanan per pengguna/perangkat yang terus meningkat.</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> Ketergantungan penuh pada koneksi cloud meski untuk operasional fisik di tempat.</li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> <span data-i18n="compare.oldB1">Data transaksi terfragmentasi di berbagai file Excel dan obrolan chat.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> <span data-i18n="compare.oldB2">Staf melakukan penyalinan data manual berulang yang rentan salah ketik.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> <span data-i18n="compare.oldB3">Biaya langganan bulanan per pengguna/perangkat yang terus meningkat.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-rose-500">&times;</span> <span data-i18n="compare.oldB4">Ketergantungan penuh pada koneksi cloud meski untuk operasional fisik di tempat.</span></li>
           </ul>
         </div>
 
@@ -624,13 +668,13 @@
         <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
           <div class="flex items-center gap-2.5">
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">&#10003;</span>
-            <h3 class="font-display text-base font-bold text-slate-900">Solusi Web BantuUsaha.dev</h3>
+            <h3 class="font-display text-base font-bold text-slate-900" data-i18n="compare.newTitle">Solusi Web BantuUsaha.dev</h3>
           </div>
           <ul class="mt-4 space-y-3 text-sm text-slate-700">
-            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> Database relasional terpusat dengan panel admin berbasis hak akses.</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> Dokumen ringkasan dan laporan PDF dihasilkan secara otomatis.</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> Investasi sistem custom tanpa biaya langganan bulanan (Zero Monthly SaaS Fee).</li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> Mendukung mode LAN lokal dan integrasi hardware cetak langsung di lokasi fisik.</li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> <span data-i18n="compare.newB1">Database relasional terpusat dengan panel admin berbasis hak akses.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> <span data-i18n="compare.newB2">Dokumen ringkasan dan laporan PDF dihasilkan secara otomatis.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> <span data-i18n="compare.newB3">Investasi sistem custom tanpa biaya langganan bulanan (Zero Monthly SaaS Fee).</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-sky-600">&#10003;</span> <span data-i18n="compare.newB4">Mendukung mode LAN lokal dan integrasi hardware cetak langsung di lokasi fisik.</span></li>
           </ul>
         </div>
       </div>
@@ -643,10 +687,10 @@
     <div class="border-b border-slate-800/90">
       <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
         <div>
-          <h2 class="font-display text-2xl font-extrabold text-white">
+          <h2 class="font-display text-2xl font-extrabold text-white" data-i18n="cta.title">
             Siap rapikan alur kerja bisnis kamu?
           </h2>
-          <p class="mt-1.5 text-sm text-slate-300">
+          <p class="mt-1.5 text-sm text-slate-300" data-i18n="cta.subtitle">
             Ceritakan proses manual yang paling makan waktu—konsultasi awal gratis tanpa komitmen.
           </p>
         </div>
@@ -655,12 +699,16 @@
             href="https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20lihat%20dari%20website.%20Mau%20konsultasi%20soal%20pembuatan%20sistem%2Fweb%20app%20untuk%20usaha%20saya."
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n-href="links.wa"
+            data-i18n-html="cta.waBtn"
             class="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
           >
             Chat WhatsApp Sekarang &rarr;
           </a>
           <a
             href="mailto:abdullahdzaki882@gmail.com?subject=Konsultasi%20Proyek%20BantuUsaha.dev"
+            data-i18n-href="links.email"
+            data-i18n="cta.emailBtn"
             class="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400 hover:text-sky-300"
           >
             Kirim Email
@@ -682,25 +730,25 @@
             BantuUsaha<span class="text-sky-400">.dev</span>
           </span>
         </div>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400" data-i18n="footer.desc">
           BantuUsaha.dev adalah layanan software development custom yang membantu bisnis kecil, enterprise lokal, dan tim operasional menggantikan alur kerja manual berulang dengan aplikasi web dan otomasi tanpa biaya langganan bulanan.
         </p>
       </div>
 
       <div class="md:col-span-3">
-        <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-sky-400">Navigasi Utama</h3>
+        <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="footer.navHeading">Navigasi Utama</h3>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="#beranda" class="transition hover:text-white">Beranda</a></li>
-          <li><a href="#tentang" class="transition hover:text-white">Tentang</a></li>
-          <li><a href="#layanan" class="transition hover:text-white">Layanan</a></li>
-          <li><a href="#portofolio" class="transition hover:text-white">Portofolio</a></li>
-          <li><a href="#keunggulan" class="transition hover:text-white">Keunggulan</a></li>
-          <li><a href="#kontak" class="transition hover:text-white">Kontak</a></li>
+          <li><a href="#beranda" class="transition hover:text-white" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="#tentang" class="transition hover:text-white" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#layanan" class="transition hover:text-white" data-i18n="nav.services">Layanan</a></li>
+          <li><a href="#portofolio" class="transition hover:text-white" data-i18n="nav.portfolio">Portofolio</a></li>
+          <li><a href="#keunggulan" class="transition hover:text-white" data-i18n="nav.advantages">Keunggulan</a></li>
+          <li><a href="#kontak" class="transition hover:text-white" data-i18n="nav.contact">Kontak</a></li>
         </ul>
       </div>
 
       <div class="md:col-span-4">
-        <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-sky-400">Informasi Kontak</h3>
+        <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="footer.contactHeading">Informasi Kontak</h3>
         <ul class="mt-4 space-y-2.5 text-sm">
           <li>
             <a href="https://wa.me/6285714669144" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">
@@ -712,7 +760,7 @@
               abdullahdzaki882@gmail.com
             </a>
           </li>
-          <li class="text-slate-400">Metland Transyogi, Jawa Barat, ID</li>
+          <li class="text-slate-400" data-i18n="footer.location">Metland Transyogi, Jawa Barat, ID</li>
           <li class="flex gap-3 pt-1 text-xs font-semibold">
 
             <a href="https://github.com/coretail" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">GitHub</a>
@@ -805,6 +853,283 @@
           }
         });
       }
+
+      // Bilingual ID / EN switcher (URL ?lang= -> localStorage -> browser/timezone auto-detect)
+      const STORAGE_KEY = 'bantuusaha_lang';
+      const TRANSLATIONS = {
+        id: {
+          'links.wa': 'https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20lihat%20dari%20website.%20Mau%20konsultasi%20soal%20pembuatan%20sistem%2Fweb%20app%20untuk%20usaha%20saya.',
+          'links.email': 'mailto:abdullahdzaki882@gmail.com?subject=Konsultasi%20Proyek%20BantuUsaha.dev',
+          'nav.home': 'Beranda',
+          'nav.about': 'Tentang',
+          'nav.services': 'Layanan',
+          'nav.portfolio': 'Portofolio',
+          'nav.advantages': 'Keunggulan',
+          'nav.contact': 'Kontak',
+          'nav.cta': 'Chat WhatsApp',
+          'nav.mobileCta': 'Konsultasi Gratis via WA &rarr;',
+          'nav.menuAria': 'Buka menu navigasi',
+          'hero.title': 'Ganti Kerja Manual Bisnis Jadi <span class="text-sky-400">Aplikasi Web Custom</span> &amp; Otomatis.',
+          'hero.subtitle': 'Layanan software development independen dari <strong class="text-white">BantuUsaha.dev</strong>. Membantu UMKM, bisnis lokal, dan tim operasional menggantikan rekap berulang di chat &amp; Excel menjadi sistem web andal <strong class="text-sky-300">tanpa biaya langganan bulanan</strong>.',
+          'hero.ctaPrimary': 'Konsultasi Gratis via WA',
+          'hero.ctaSecondary': 'Lihat Studi Kasus',
+          'hero.pillFee': 'Rp 0 Langganan Bulanan',
+          'hero.codeFeeComment': '// Rp 0 / bulan',
+          'about.badge': 'Pendekatan Rekayasa Solutif',
+          'about.title': 'Aplikasi Web Berkelanjutan Tanpa Beban Langganan Bulanan',
+          'about.p1': '<strong>BantuUsaha.dev</strong> adalah layanan pengembangan perangkat lunak custom yang berfokus membantu bisnis lokal, UMKM, dan tim operasional memangkas proses manual yang membuang waktu dan rawan salah input.',
+          'about.p2': 'Dengan fokus pada keandalan sistem dan kesederhanaan UX untuk staf non-teknis, solusi yang dibangun siap dipakai jangka panjang—tanpa biaya lisensi per pengguna yang terus membengkak.',
+          'about.pillar1Title': 'Reliability (Keandalan)',
+          'about.pillar1Desc': 'Sistem dibangun dengan arsitektur modular, database relasional terstruktur, dan pengujian otomatis (Pytest & Playwright) agar operasional berjalan stabil.',
+          'about.pillar2Title': 'Customization (Kustomisasi Presisi)',
+          'about.pillar2Desc': 'Perangkat lunak dirancang mengikuti alur kerja unik bisnis Anda—mulai dari alur QR cetak langsung ke printer Windows hingga sistem admin berbasis role.',
+          'about.pillar3Title': 'Operational Efficiency (Efisiensi Operasional)',
+          'about.pillar3Desc': 'Memangkas pekerjaan copy-paste harian dengan mengonsolidasikan data tersebar dari chat dan Excel menjadi dashboard terpusat dan dokumen PDF otomatis.',
+          'services.badge': 'Solusi Perangkat Lunak',
+          'services.title': 'Produk & Layanan Pengembangan Custom',
+          'services.subtitle': 'Aplikasi web yang dirancang khusus memecahkan hambatan operasional bisnis tanpa ketergantungan template pasaran.',
+          'services.s1Title': 'Sistem Kiosk & Alur QR Lokal',
+          'services.s1Desc': 'Aplikasi web lokal untuk operasional fisik seperti pemilihan & cetak foto mandiri via QR di HP pelanggan, integrasi printer Windows, dan mode offline/LAN.',
+          'services.s1B1': 'Akses multi-HP via QR (LAN & Tunnel)',
+          'services.s1B2': 'Integrasi cetak langsung ke printer lokal',
+          'services.s1B3': 'Tetap jalan meski internet putus',
+          'services.s2Title': 'Dashboard & Otomasi Admin',
+          'services.s2Desc': 'Aplikasi internal untuk memangkas input berulang, menyatukan data tersebar dari chat & Excel, serta menghasilkan dokumen laporan atau PDF otomatis.',
+          'services.s2B1': 'Rekap omzet, stok & status realtime',
+          'services.s2B2': 'Export laporan PDF & Excel otomatis',
+          'services.s2B3': 'Hak akses terpisah owner & staf',
+          'services.s3Title': 'Custom Web App End-to-End',
+          'services.s3Desc': 'Pengembangan aplikasi web lengkap dari backend API, database relasional, panel admin berbasis role, hingga deployment dan pengujian otomatis.',
+          'services.s3B1': 'Python (FastAPI) + React + TypeScript',
+          'services.s3B2': 'PostgreSQL / SQLite & backup cloud R2',
+          'services.s3B3': 'Source code & data 100% milik klien',
+          'portfolio.badge': 'Studi Kasus Nyata',
+          'portfolio.title': 'Sistem yang Sudah Dibangun & Dipakai di Lapangan',
+          'portfolio.viewRepo': 'Lihat Repository GitHub &rarr;',
+          'portfolio.omahDesc': 'Menghilangkan antrean pelanggan yang menumpuk di satu PC studio. Pelanggan cukup scan QR dari HP masing-masing (LAN atau Cloudflare Tunnel), memilih foto & frame dengan live preview, lalu mencetak otomatis 300 DPI ke printer Windows studio.',
+          'portfolio.omahB1': 'Multi-device QR selection & mode PC Kiosk',
+          'portfolio.omahB2': 'Render komposit 300 DPI + integrasi printer Windows',
+          'portfolio.omahB3': 'Admin Visual Frame Slot Editor (drag/resize/lock)',
+          'portfolio.omahCap1': 'Alur Scan QR ke HP Pelanggan (LAN & Tunnel)',
+          'portfolio.omahCap2': 'Admin Dashboard & Visual Frame Slot Editor',
+          'portfolio.omahCap3': 'Live Preview Pemilihan Foto & Frame',
+          'portfolio.omahCap4': 'Antrean Cetak Otomatis & Status Printer',
+          'portfolio.dipTitle': 'DIP Automation System (Manufaktur Kosmetik)',
+          'portfolio.dipDesc': 'Platform web internal yang dibangun dan dipelihara secara mandiri untuk dua perusahaan manufaktur kosmetik. Mengotomasi kalkulasi formula INCI dan penyusunan Dokumen Informasi Produk (DIP) regulasi BPOM.',
+          'portfolio.dipB1': '25+ tabel relasional PostgreSQL (Supabase) & REST API',
+          'portfolio.dipB2': 'Formula engine otomatis & checklist dokumen Bab I–IV',
+          'portfolio.dipB3': 'Role-based access, 6 tema UI, CI/CD & backup R2',
+          'portfolio.dipCap1': 'Dashboard Master Produk (Data Staging DEMO)',
+          'portfolio.dipCap2': 'Formula Engine & Laporan INCI Breakdown Otomatis',
+          'portfolio.dipCap3': 'Checklist Dokumen DIP (Bab I–IV)',
+          'portfolio.dipCap4': 'Master Bahan Baku (Raw Materials)',
+          'compare.badge': 'Optimasi Alur Kerja',
+          'compare.title': 'Mengapa Solusi Custom Lebih Efektif Dibanding SaaS Pasaran?',
+          'compare.subtitle': 'Banyak tim operasional menghabiskan waktu berharga memindahkan catatan dari chat ke Excel secara manual, atau terbebani biaya langganan SaaS bulanan. BantuUsaha.dev menghadirkan sistem web khusus yang langsung menyelesaikan hambatan tersebut.',
+          'compare.oldTitle': 'Alur Manual & Aplikasi Kaku',
+          'compare.oldB1': 'Data transaksi terfragmentasi di berbagai file Excel dan obrolan chat.',
+          'compare.oldB2': 'Staf melakukan penyalinan data manual berulang yang rentan salah ketik.',
+          'compare.oldB3': 'Biaya langganan bulanan per pengguna/perangkat yang terus meningkat.',
+          'compare.oldB4': 'Ketergantungan penuh pada koneksi cloud meski untuk operasional fisik di tempat.',
+          'compare.newTitle': 'Solusi Web BantuUsaha.dev',
+          'compare.newB1': 'Database relasional terpusat dengan panel admin berbasis hak akses.',
+          'compare.newB2': 'Dokumen ringkasan dan laporan PDF dihasilkan secara otomatis.',
+          'compare.newB3': 'Investasi sistem custom tanpa biaya langganan bulanan (Zero Monthly SaaS Fee).',
+          'compare.newB4': 'Mendukung mode LAN lokal dan integrasi hardware cetak langsung di lokasi fisik.',
+          'cta.title': 'Siap rapikan alur kerja bisnis kamu?',
+          'cta.subtitle': 'Ceritakan proses manual yang paling makan waktu—konsultasi awal gratis tanpa komitmen.',
+          'cta.waBtn': 'Chat WhatsApp Sekarang &rarr;',
+          'cta.emailBtn': 'Kirim Email',
+          'footer.desc': 'BantuUsaha.dev adalah layanan software development custom yang membantu bisnis kecil, enterprise lokal, dan tim operasional menggantikan alur kerja manual berulang dengan aplikasi web dan otomasi tanpa biaya langganan bulanan.',
+          'footer.navHeading': 'Navigasi Utama',
+          'footer.contactHeading': 'Informasi Kontak',
+          'footer.location': 'Metland Transyogi, Jawa Barat, ID'
+        },
+        en: {
+          'links.wa': 'https://wa.me/6285714669144?text=Hi%20BantuUsaha.dev%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20building%20a%20custom%20web%20app%20or%20automation%20system%20for%20my%20business.',
+          'links.email': 'mailto:abdullahdzaki882@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20BantuUsaha.dev',
+          'nav.home': 'Home',
+          'nav.about': 'About',
+          'nav.services': 'Services',
+          'nav.portfolio': 'Portfolio',
+          'nav.advantages': 'Why Custom',
+          'nav.contact': 'Contact',
+          'nav.cta': 'Chat on WhatsApp',
+          'nav.mobileCta': 'Free Consultation via WA &rarr;',
+          'nav.menuAria': 'Open navigation menu',
+          'hero.title': 'Replace Manual Business Workflows With <span class="text-sky-400">Custom Web Apps</span> &amp; Automation.',
+          'hero.subtitle': 'Independent software development studio by <strong class="text-white">BantuUsaha.dev</strong>. Helping small businesses, local enterprises, and operations teams replace repetitive chat &amp; Excel workflows with reliable custom web apps—<strong class="text-sky-300">with zero monthly SaaS fees</strong>.',
+          'hero.ctaPrimary': 'Free Consultation via WA',
+          'hero.ctaSecondary': 'View Case Studies',
+          'hero.pillFee': '$0 Monthly SaaS Fees',
+          'hero.codeFeeComment': '// $0 / month',
+          'about.badge': 'Solution-Driven Engineering',
+          'about.title': 'Sustainable Web Apps Without Recurring SaaS Overhead',
+          'about.p1': '<strong>BantuUsaha.dev</strong> is a custom software development studio focused on helping small businesses, local enterprises, and operations teams eliminate time-consuming, error-prone manual processes.',
+          'about.p2': 'Built for long-term reliability and simple UX for non-technical staff, every system is engineered to scale with your operations—without per-seat licensing fees that keep growing.',
+          'about.pillar1Title': 'Reliability',
+          'about.pillar1Desc': 'Built with modular architecture, structured relational databases, and automated testing (Pytest & Playwright) to keep daily operations rock-solid.',
+          'about.pillar2Title': 'Precision Customization',
+          'about.pillar2Desc': 'Software tailored to your exact business workflow—from mobile QR handoff with direct Windows printing to role-based internal admin portals.',
+          'about.pillar3Title': 'Operational Efficiency',
+          'about.pillar3Desc': 'Cut repetitive daily copy-pasting by consolidating scattered chat and spreadsheet records into a unified dashboard with automated PDF reporting.',
+          'services.badge': 'Software Solutions',
+          'services.title': 'Custom Development Services',
+          'services.subtitle': 'Purpose-built web applications engineered to solve real operational bottlenecks—no bloated off-the-shelf templates.',
+          'services.s1Title': 'Local Kiosk & QR Workflow Systems',
+          'services.s1Desc': 'On-premise web apps for physical businesses—such as self-service photo selection via customer QR scan, direct Windows printer integration, and offline/LAN mode.',
+          'services.s1B1': 'Multi-phone access via QR (LAN & Tunnel)',
+          'services.s1B2': 'Direct printing to local hardware printers',
+          'services.s1B3': 'Runs reliably even without internet access',
+          'services.s2Title': 'Admin Dashboards & Automation',
+          'services.s2Desc': 'Internal tools that eliminate repetitive data entry, centralize scattered chat & Excel records, and generate automated PDF or spreadsheet reports.',
+          'services.s2B1': 'Real-time revenue, inventory & status tracking',
+          'services.s2B2': 'Automated PDF & Excel report exports',
+          'services.s2B3': 'Role-based access for owners & staff',
+          'services.s3Title': 'End-to-End Custom Web Apps',
+          'services.s3Desc': 'Full-cycle web application development covering backend APIs, relational databases, role-based admin panels, deployment, and automated testing.',
+          'services.s3B1': 'Python (FastAPI) + React + TypeScript',
+          'services.s3B2': 'PostgreSQL / SQLite & Cloudflare R2 backups',
+          'services.s3B3': '100% client-owned source code & data',
+          'portfolio.badge': 'Real Case Studies',
+          'portfolio.title': 'Production Systems Built & Deployed',
+          'portfolio.viewRepo': 'View GitHub Repository &rarr;',
+          'portfolio.omahDesc': 'Eliminated customer queues bottlenecked at a single studio PC. Guests scan a QR code from their own phones (via local LAN or Cloudflare Tunnel), pick photos & frames with live preview, and trigger automated 300 DPI Windows printing.',
+          'portfolio.omahB1': 'Multi-device QR selection & PC Kiosk mode',
+          'portfolio.omahB2': '300 DPI composite rendering + Windows printer integration',
+          'portfolio.omahB3': 'Admin Visual Frame Slot Editor (drag/resize/lock)',
+          'portfolio.omahCap1': 'Customer Phone QR Handoff (LAN & Tunnel)',
+          'portfolio.omahCap2': 'Admin Dashboard & Visual Frame Slot Editor',
+          'portfolio.omahCap3': 'Live Photo & Frame Selection Preview',
+          'portfolio.omahCap4': 'Automated Print Queue & Printer Status',
+          'portfolio.dipTitle': 'DIP Automation System (Cosmetics Manufacturing)',
+          'portfolio.dipDesc': 'Internal web platform independently engineered and maintained for two cosmetics manufacturing companies. Automates INCI formula calculations and Product Information File (PIF/DIP) regulatory compliance documentation.',
+          'portfolio.dipB1': '25+ PostgreSQL relational tables (Supabase) & REST API',
+          'portfolio.dipB2': 'Automated formula engine & Part I–IV document checklists',
+          'portfolio.dipB3': 'Role-based access, 6 UI themes, CI/CD & R2 backups',
+          'portfolio.dipCap1': 'Product Master Dashboard (Staging DEMO Data)',
+          'portfolio.dipCap2': 'Formula Engine & Automated INCI Breakdown Report',
+          'portfolio.dipCap3': 'Regulatory PIF / DIP Document Checklist (Part I–IV)',
+          'portfolio.dipCap4': 'Raw Materials Master Database',
+          'compare.badge': 'Workflow Optimization',
+          'compare.title': 'Why Custom Software Outperforms Off-the-Shelf SaaS?',
+          'compare.subtitle': 'Many operations teams lose hours manually copying records from chat apps into Excel—or pay steep monthly SaaS subscriptions for rigid tools. BantuUsaha.dev builds focused web systems designed around your actual workflow.',
+          'compare.oldTitle': 'Manual Workflows & Rigid SaaS',
+          'compare.oldB1': 'Transaction data scattered across multiple Excel files and chat threads.',
+          'compare.oldB2': 'Staff spend hours on repetitive manual data entry prone to human error.',
+          'compare.oldB3': 'Recurring per-user or per-device monthly subscription costs that keep climbing.',
+          'compare.oldB4': 'Full dependency on cloud connectivity even for on-site physical operations.',
+          'compare.newTitle': 'BantuUsaha.dev Custom Web Solution',
+          'compare.newB1': 'Centralized relational database with role-based admin controls.',
+          'compare.newB2': 'Summary documents and formatted PDF reports generated automatically.',
+          'compare.newB3': 'One-time custom build with zero recurring monthly SaaS subscription fees.',
+          'compare.newB4': 'Supports local LAN/offline mode and direct on-site printer hardware integration.',
+          'cta.title': 'Ready to streamline your business workflow?',
+          'cta.subtitle': 'Tell us which manual process slows your team down—free initial consultation, no strings attached.',
+          'cta.waBtn': 'Chat on WhatsApp Now &rarr;',
+          'cta.emailBtn': 'Send Email',
+          'footer.desc': 'BantuUsaha.dev is a custom software development studio helping small businesses, local enterprises, and operations teams replace repetitive manual workflows with reliable web apps and automation—with zero monthly SaaS fees.',
+          'footer.navHeading': 'Navigation',
+          'footer.contactHeading': 'Contact Info',
+          'footer.location': 'West Java, Indonesia (UTC+7 · Remote Worldwide)'
+        }
+      };
+
+      const langButtons = document.querySelectorAll('[data-lang-btn]');
+
+      function detectInitialLang() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlLang = (params.get('lang') || '').toLowerCase();
+          if (urlLang === 'id' || urlLang === 'en') {
+            return urlLang;
+          }
+        } catch (e) {}
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'id' || saved === 'en') {
+            return saved;
+          }
+        } catch (e) {}
+
+        const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+        if (browserLang.startsWith('id') || browserLang.startsWith('ms')) {
+          return 'id';
+        }
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (tz === 'Asia/Jakarta' || tz === 'Asia/Makassar' || tz === 'Asia/Jayapura' || tz === 'Asia/Pontianak') {
+            return 'id';
+          }
+        } catch (e) {}
+
+        return 'en';
+      }
+
+      function applyLanguage(lang, persist) {
+        const activeLang = lang === 'en' ? 'en' : 'id';
+        const dict = TRANSLATIONS[activeLang];
+        document.documentElement.lang = activeLang;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-html');
+          if (key && dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-href');
+          if (key && dict[key] !== undefined) {
+            el.setAttribute('href', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-aria');
+          if (key && dict[key] !== undefined) {
+            el.setAttribute('aria-label', dict[key]);
+          }
+        });
+
+        langButtons.forEach(function (btn) {
+          const isSelected = btn.getAttribute('data-lang-btn') === activeLang;
+          btn.classList.toggle('lang-btn-active', isSelected);
+          btn.classList.toggle('lang-btn-inactive', !isSelected);
+          btn.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, activeLang);
+          } catch (e) {}
+          try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('lang')) {
+              url.searchParams.set('lang', activeLang);
+              window.history.replaceState({}, '', url.toString());
+            }
+          } catch (e) {}
+        }
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang-btn'), true);
+        });
+      });
+
+      const initialLang = detectInitialLang();
+      applyLanguage(initialLang, false);
     })();
   </script>
 </body>

@@ -64,6 +64,51 @@
     .lang-btn-inactive:hover {
       color: #ffffff;
     }
+
+    /* Interactive Demo (#demo) */
+    .demo-tab-active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .demo-tab-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #e2e8f0;
+    }
+
+    .demo-stepper-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .demo-qty-input {
+      font-size: 16px;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .demo-qty-input::-webkit-outer-spin-button,
+    .demo-qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    @keyframes demo-flash {
+      0% { background-color: #e0f2fe; }
+      100% { background-color: transparent; }
+    }
+
+    .demo-flash {
+      animation: demo-flash 1.8s ease-out;
+    }
+
+    @media (max-width: 767px) {
+      .demo-mobile-hidden {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-slate-900">
@@ -86,6 +131,7 @@
         <a href="#beranda" class="transition hover:text-white" data-i18n="nav.home">Beranda</a>
         <a href="#tentang" class="transition hover:text-white" data-i18n="nav.about">Tentang</a>
         <a href="#layanan" class="transition hover:text-white" data-i18n="nav.services">Layanan</a>
+        <a href="#demo" class="transition hover:text-white" data-i18n="nav.demo">Demo</a>
         <a href="#portofolio" class="transition hover:text-white" data-i18n="nav.portfolio">Portofolio</a>
         <a href="#keunggulan" class="transition hover:text-white" data-i18n="nav.advantages">Keunggulan</a>
         <a href="https://bantuusaha-rekap-wa.vercel.app" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap font-semibold text-sky-300 transition hover:text-sky-200" data-i18n="nav.rekapWa">Rekap Chat WA</a>
@@ -146,6 +192,7 @@
         <a href="#beranda" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.home">Beranda</a>
         <a href="#tentang" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.about">Tentang</a>
         <a href="#layanan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.services">Layanan</a>
+        <a href="#demo" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.demo">Demo</a>
         <a href="#portofolio" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.portfolio">Portofolio</a>
         <a href="#keunggulan" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-800" data-i18n="nav.advantages">Keunggulan</a>
         <a href="https://bantuusaha-rekap-wa.vercel.app" target="_blank" rel="noopener noreferrer" class="mobile-nav-link rounded-md px-3 py-2 font-semibold text-sky-300 hover:bg-slate-800" data-i18n="nav.rekapWa">Rekap Chat WA</a>
@@ -435,6 +482,77 @@
             <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s3B2">PostgreSQL / SQLite &amp; backup cloud R2</span></li>
             <li class="flex items-center gap-2"><span class="text-sky-600">&#10003;</span> <span data-i18n="services.s3B3">Source code &amp; data 100% milik klien</span></li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo (Clean Light, Fase 1: Form Order WA) -->
+  <section id="demo" class="border-b border-slate-200 bg-[#f8fafc] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-md border border-sky-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700" data-i18n="demo.badge">Live Demo</span>
+        <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl" data-i18n="demo.title">Coba Langsung Contohnya</h2>
+        <p class="mt-3 text-base text-slate-600" data-i18n="demo.subtitle">Simulasi ringan sistem yang biasa dipakai UMKM—klik langsung, tanpa perlu login.</p>
+      </div>
+
+      <div class="mx-auto mt-8 grid max-w-xl grid-cols-3 gap-2" role="tablist" data-i18n-aria="demo.tablistAria" aria-label="Pilih skenario demo">
+        <button id="demo-tab-order" type="button" role="tab" aria-selected="true" data-demo-tab="order" class="demo-tab demo-tab-active min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-bold transition sm:text-base" data-i18n="demo.tabOrder">Order WA</button>
+        <button id="demo-tab-cashier" type="button" role="tab" aria-selected="false" data-demo-tab="cashier" class="demo-tab demo-tab-inactive min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-bold transition sm:text-base" data-i18n="demo.tabCashier">Kasir</button>
+        <button id="demo-tab-data" type="button" role="tab" aria-selected="false" data-demo-tab="data" class="demo-tab demo-tab-inactive min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-bold transition sm:text-base" data-i18n="demo.tabData">Olah Data</button>
+      </div>
+
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xl shadow-slate-900/5">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500" data-i18n="demo.frameBadge">Mode Simulasi • Data Contoh</span>
+          </div>
+          <button id="demo-reset-btn" type="button" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 transition hover:border-sky-500 hover:text-sky-700 sm:min-h-0 sm:py-1.5" data-i18n="demo.reset">Reset Data</button>
+        </div>
+
+        <div id="demo-panel-order" class="p-4 sm:p-6">
+          <div class="mb-4 grid grid-cols-2 gap-2 md:hidden" data-i18n-aria="demo.subtabAria" aria-label="Pilih tampilan demo order">
+            <button id="demo-subtab-form" type="button" aria-selected="true" class="demo-tab-active min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-bold transition" data-i18n="demo.subForm">Form Pembeli</button>
+            <button id="demo-subtab-recap" type="button" aria-selected="false" class="demo-tab-inactive min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-bold transition" data-i18n="demo.subRecap">Rekap Owner</button>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <div id="demo-order-form-panel">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.formTitle">Form Pembeli</h3>
+              <p class="mt-1 text-sm text-slate-500" data-i18n="demo.formHint">Pilih produk &amp; atur jumlah, lalu buat ringkasannya.</p>
+              <div id="demo-product-list" class="mt-4 space-y-3"></div>
+              <div class="mt-5 flex items-center justify-between border-t border-slate-200 pt-4">
+                <span class="text-sm font-semibold text-slate-600" data-i18n="demo.totalLabel">Total Tagihan</span>
+                <span id="demo-form-total" class="font-display text-lg font-extrabold text-slate-900">Rp 0</span>
+              </div>
+              <button id="demo-create-order-btn" type="button" class="mt-4 min-h-[44px] w-full rounded-xl bg-[#0284c7] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:bg-[#0369a1] disabled:cursor-not-allowed disabled:opacity-40" data-i18n="demo.createOrder">Buat Ringkasan Order</button>
+              <p id="demo-order-empty-hint" class="mt-2 hidden text-center text-xs font-medium text-amber-700"></p>
+            </div>
+
+            <div id="demo-order-recap-panel" class="demo-mobile-hidden">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.previewTitle">Preview Chat WA</h3>
+              <div class="mt-3 w-fit max-w-full rounded-xl rounded-tl-sm border border-emerald-100 bg-[#e7ffdb] p-3.5 shadow-sm">
+                <p id="demo-wa-preview" class="whitespace-pre-line text-sm leading-relaxed text-slate-800"></p>
+              </div>
+              <h3 class="mt-6 font-display text-base font-bold text-slate-900" data-i18n="demo.recapTitle">Rekap Hari Ini</h3>
+              <div id="demo-recap-list" class="mt-3 space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="demo-panel-cashier" class="hidden p-6 text-center sm:p-10">
+          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="demo.cashierTitle">Kasir &amp; Penjualan</h3>
+          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500" data-i18n="demo.comingSoon">Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.</p>
+        </div>
+
+        <div id="demo-panel-data" class="hidden p-6 text-center sm:p-10">
+          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="demo.dataTitle">Olah Data Otomatis</h3>
+          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500" data-i18n="demo.comingSoon">Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.</p>
         </div>
       </div>
     </div>
@@ -944,6 +1062,7 @@
           'nav.home': 'Beranda',
           'nav.about': 'Tentang',
           'nav.services': 'Layanan',
+          'nav.demo': 'Demo',
           'nav.portfolio': 'Portofolio',
           'nav.advantages': 'Keunggulan',
           'nav.rekapWa': 'Rekap Chat WA',
@@ -1040,7 +1159,34 @@
           'footer.allTools': 'Tools Gratis UMKM',
           'footer.customWeb': 'Pengembangan Web Custom',
           'footer.contactHeading': 'Informasi Kontak',
-          'footer.location': 'Metland Transyogi, Jawa Barat, ID'
+          'footer.location': 'Metland Transyogi, Jawa Barat, ID',
+          'demo.badge': 'LIVE DEMO',
+          'demo.title': 'Coba Langsung Contohnya',
+          'demo.subtitle': 'Simulasi ringan sistem yang biasa dipakai UMKM—klik langsung, tanpa perlu login.',
+          'demo.tablistAria': 'Pilih skenario demo',
+          'demo.subtabAria': 'Pilih tampilan demo order',
+          'demo.tabOrder': 'Order WA',
+          'demo.tabCashier': 'Kasir',
+          'demo.tabData': 'Olah Data',
+          'demo.frameBadge': 'Mode Simulasi • Data Contoh',
+          'demo.reset': 'Reset Data',
+          'demo.comingSoon': 'Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.',
+          'demo.subForm': 'Form Pembeli',
+          'demo.subRecap': 'Rekap Owner',
+          'demo.formTitle': 'Form Pembeli',
+          'demo.formHint': 'Pilih produk & atur jumlah, lalu buat ringkasannya.',
+          'demo.totalLabel': 'Total Tagihan',
+          'demo.createOrder': 'Buat Ringkasan Order',
+          'demo.previewTitle': 'Preview Chat WA',
+          'demo.recapTitle': 'Rekap Hari Ini',
+          'demo.cashierTitle': 'Kasir & Penjualan',
+          'demo.dataTitle': 'Olah Data Otomatis',
+          'demo.waitingConfirm': 'Menunggu Konfirmasi',
+          'demo.processing': 'Diproses',
+          'demo.newCustomer': 'Pelanggan Baru',
+          'demo.emptyOrder': 'Pilih minimal 1 produk untuk membuat ringkasan.',
+          'demo.waGreeting': 'Halo, saya mau pesan:',
+          'demo.waTotal': 'Total'
         },
         en: {
           'links.wa': 'https://wa.me/6285714669144?text=Hi%20BantuUsaha.dev%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20building%20a%20custom%20web%20app%20or%20automation%20system%20for%20my%20business.',
@@ -1048,6 +1194,7 @@
           'nav.home': 'Home',
           'nav.about': 'About',
           'nav.services': 'Services',
+          'nav.demo': 'Demo',
           'nav.portfolio': 'Portfolio',
           'nav.advantages': 'Why Custom',
           'nav.rekapWa': 'WA Chat Recap',
@@ -1144,7 +1291,34 @@
           'footer.allTools': 'Free SME Tools',
           'footer.customWeb': 'Custom Web Development',
           'footer.contactHeading': 'Contact Info',
-          'footer.location': 'West Java, Indonesia (UTC+7 · Remote Worldwide)'
+          'footer.location': 'West Java, Indonesia (UTC+7 · Remote Worldwide)',
+          'demo.badge': 'LIVE DEMO',
+          'demo.title': 'Try It Yourself',
+          'demo.subtitle': 'A lightweight simulation of systems used by SMEs—click right away, no login needed.',
+          'demo.tablistAria': 'Choose a demo scenario',
+          'demo.subtabAria': 'Choose the order demo view',
+          'demo.tabOrder': 'WA Order',
+          'demo.tabCashier': 'Cashier',
+          'demo.tabData': 'Data Cleanup',
+          'demo.frameBadge': 'Simulation Mode • Sample Data',
+          'demo.reset': 'Reset Data',
+          'demo.comingSoon': 'This demo is coming in the next phase — try the WA Order form first.',
+          'demo.subForm': 'Buyer Form',
+          'demo.subRecap': 'Owner Recap',
+          'demo.formTitle': 'Buyer Form',
+          'demo.formHint': 'Pick products and set quantities, then create the summary.',
+          'demo.totalLabel': 'Total Bill',
+          'demo.createOrder': 'Create Order Summary',
+          'demo.previewTitle': 'WhatsApp Chat Preview',
+          'demo.recapTitle': "Today's Recap",
+          'demo.cashierTitle': 'Cashier & Sales',
+          'demo.dataTitle': 'Automatic Data Processing',
+          'demo.waitingConfirm': 'Waiting for Confirmation',
+          'demo.processing': 'In Progress',
+          'demo.newCustomer': 'New Customer',
+          'demo.emptyOrder': 'Select at least 1 product to create a summary.',
+          'demo.waGreeting': 'Hi, I would like to order:',
+          'demo.waTotal': 'Total'
         }
       };
 
@@ -1243,6 +1417,276 @@
 
       const initialLang = detectInitialLang();
       applyLanguage(initialLang, false);
+
+      // Interactive Demo (#demo) — Fase 1: Form Order WA. State memory-only;
+      // reload halaman mengembalikan seluruh data contoh ke kondisi awal.
+      const demoProductList = document.getElementById('demo-product-list');
+      const demoFormTotal = document.getElementById('demo-form-total');
+      const demoCreateOrderBtn = document.getElementById('demo-create-order-btn');
+      const demoEmptyHint = document.getElementById('demo-order-empty-hint');
+      const demoWaPreview = document.getElementById('demo-wa-preview');
+      const demoRecapList = document.getElementById('demo-recap-list');
+      const demoResetBtn = document.getElementById('demo-reset-btn');
+      const demoFormPanel = document.getElementById('demo-order-form-panel');
+      const demoRecapPanel = document.getElementById('demo-order-recap-panel');
+      const demoSubtabForm = document.getElementById('demo-subtab-form');
+      const demoSubtabRecap = document.getElementById('demo-subtab-recap');
+
+      if (demoProductList && demoRecapList) {
+        const DEMO_PRODUCTS = [
+          { id: 'nasi-box-geprek', name: 'Nasi Box Ayam Geprek', price: 25000 },
+          { id: 'es-kopi-susu', name: 'Es Kopi Susu Gula Aren', price: 18000 },
+          { id: 'pisang-goreng-coklat', name: 'Pisang Goreng Coklat (isi 4)', price: 15000 },
+          { id: 'nasi-box-bakar', name: 'Nasi Box Ayam Bakar', price: 28000 }
+        ];
+        const demoCurrency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+        let demoLang = initialLang;
+        let demoFlashTimer = null;
+
+        function demoFmt(value) { return demoCurrency.format(value); }
+        function demoT(key) {
+          const dict = TRANSLATIONS[demoLang] || TRANSLATIONS.id;
+          if (dict[key] !== undefined) return dict[key];
+          return TRANSLATIONS.id[key] !== undefined ? TRANSLATIONS.id[key] : key;
+        }
+        function demoProductById(id) {
+          return DEMO_PRODUCTS.find(function (p) { return p.id === id; });
+        }
+        function freshOrderState() {
+          return {
+            quantities: { 'nasi-box-geprek': 2, 'es-kopi-susu': 1, 'pisang-goreng-coklat': 0, 'nasi-box-bakar': 0 },
+            orders: [
+              { id: '#ORD-1042', customer: 'Bu Rina', summary: '2× Nasi Box Ayam Geprek, 1× Es Kopi Susu Gula Aren', total: 68000, statusKey: 'demo.waitingConfirm' },
+              { id: '#ORD-1041', customer: 'Pak Andi', summary: '1× Nasi Box Ayam Bakar, 2× Pisang Goreng Coklat (isi 4)', total: 58000, statusKey: 'demo.processing' }
+            ],
+            nextSeq: 1043,
+            lastAddedId: null
+          };
+        }
+
+        const demoState = { activeTab: 'order', orderMobileView: 'form', order: freshOrderState() };
+
+        function demoOrderLines() {
+          return DEMO_PRODUCTS.map(function (product) {
+            const qty = demoState.order.quantities[product.id] || 0;
+            return { product: product, qty: qty, subtotal: qty * product.price };
+          }).filter(function (line) { return line.qty > 0; });
+        }
+
+        function renderDemoProducts() {
+          demoProductList.innerHTML = '';
+          DEMO_PRODUCTS.forEach(function (product) {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3';
+
+            const info = document.createElement('div');
+            info.className = 'min-w-0';
+            const name = document.createElement('p');
+            name.className = 'text-sm font-semibold text-slate-900';
+            name.textContent = product.name;
+            const price = document.createElement('p');
+            price.className = 'mt-0.5 text-xs text-slate-500';
+            price.textContent = demoFmt(product.price);
+            info.appendChild(name);
+            info.appendChild(price);
+
+            const stepper = document.createElement('div');
+            stepper.className = 'flex shrink-0 items-center gap-2';
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.className = 'demo-stepper-btn inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-bold text-slate-700 transition hover:border-sky-500 hover:text-sky-700';
+            minusBtn.textContent = '−';
+            minusBtn.setAttribute('aria-label', 'Kurangi ' + product.name);
+            minusBtn.addEventListener('click', function () { setDemoQty(product.id, (demoState.order.quantities[product.id] || 0) - 1); syncDemoQtyInputs(); });
+
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.min = '0';
+            input.max = '99';
+            input.inputMode = 'numeric';
+            input.value = String(demoState.order.quantities[product.id] || 0);
+            input.className = 'demo-qty-input h-11 w-14 rounded-lg border border-slate-300 bg-white text-center font-semibold text-slate-900';
+            input.setAttribute('aria-label', product.name);
+            input.setAttribute('data-qty-for', product.id);
+            input.addEventListener('input', function () {
+              const parsed = parseInt(input.value, 10);
+              demoState.order.quantities[product.id] = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(99, parsed));
+              renderDemoOrderSummary();
+            });
+            input.addEventListener('change', function () { syncDemoQtyInputs(); renderDemoOrderSummary(); });
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.className = 'demo-stepper-btn inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-bold text-slate-700 transition hover:border-sky-500 hover:text-sky-700';
+            plusBtn.textContent = '+';
+            plusBtn.setAttribute('aria-label', 'Tambah ' + product.name);
+            plusBtn.addEventListener('click', function () { setDemoQty(product.id, (demoState.order.quantities[product.id] || 0) + 1); syncDemoQtyInputs(); });
+
+            stepper.appendChild(minusBtn);
+            stepper.appendChild(input);
+            stepper.appendChild(plusBtn);
+            row.appendChild(info);
+            row.appendChild(stepper);
+            demoProductList.appendChild(row);
+          });
+        }
+
+        function syncDemoQtyInputs() {
+          DEMO_PRODUCTS.forEach(function (product) {
+            const input = demoProductList.querySelector('[data-qty-for="' + product.id + '"]');
+            if (input) input.value = String(demoState.order.quantities[product.id] || 0);
+          });
+        }
+
+        function setDemoQty(id, value) {
+          demoState.order.quantities[id] = Math.max(0, Math.min(99, value));
+          renderDemoOrderSummary();
+        }
+
+        function renderDemoOrderSummary() {
+          const lines = demoOrderLines();
+          const total = lines.reduce(function (sum, line) { return sum + line.subtotal; }, 0);
+          demoFormTotal.textContent = demoFmt(total);
+          demoCreateOrderBtn.disabled = lines.length === 0;
+          if (demoEmptyHint) {
+            demoEmptyHint.textContent = lines.length === 0 ? demoT('demo.emptyOrder') : '';
+            demoEmptyHint.classList.toggle('hidden', lines.length > 0);
+          }
+          if (!demoWaPreview) return;
+          if (lines.length === 0) {
+            demoWaPreview.textContent = demoT('demo.emptyOrder');
+            return;
+          }
+          const previewLines = lines.map(function (line) {
+            return '• ' + line.qty + '× ' + line.product.name + ' — ' + demoFmt(line.subtotal);
+          });
+          demoWaPreview.textContent = demoT('demo.waGreeting') + '\n' + previewLines.join('\n') + '\n\n' + demoT('demo.waTotal') + ': ' + demoFmt(total);
+        }
+
+        function renderDemoRecap() {
+          demoRecapList.innerHTML = '';
+          demoState.order.orders.slice(0, 4).forEach(function (order) {
+            const row = document.createElement('div');
+            const isNew = order.id === demoState.order.lastAddedId;
+            row.className = 'flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3' + (isNew ? ' demo-flash' : '');
+
+            const left = document.createElement('div');
+            left.className = 'min-w-0';
+            const title = document.createElement('p');
+            title.className = 'text-sm font-semibold text-slate-900';
+            title.textContent = order.id + ' • ' + (order.customer || demoT('demo.newCustomer'));
+            const summary = document.createElement('p');
+            summary.className = 'mt-0.5 text-xs leading-relaxed text-slate-500';
+            summary.textContent = order.summary;
+            left.appendChild(title);
+            left.appendChild(summary);
+
+            const right = document.createElement('div');
+            right.className = 'shrink-0 text-right';
+            const total = document.createElement('p');
+            total.className = 'text-sm font-bold text-slate-900';
+            total.textContent = demoFmt(order.total);
+            const badge = document.createElement('span');
+            const isWaiting = order.statusKey === 'demo.waitingConfirm';
+            badge.className = 'mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ' + (isWaiting ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800');
+            badge.textContent = demoT(order.statusKey);
+            right.appendChild(total);
+            right.appendChild(badge);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            demoRecapList.appendChild(row);
+          });
+        }
+
+        function renderDemoMobileOrderView() {
+          const isForm = demoState.orderMobileView === 'form';
+          if (demoFormPanel) demoFormPanel.classList.toggle('demo-mobile-hidden', !isForm);
+          if (demoRecapPanel) demoRecapPanel.classList.toggle('demo-mobile-hidden', isForm);
+          if (demoSubtabForm) {
+            demoSubtabForm.classList.toggle('demo-tab-active', isForm);
+            demoSubtabForm.classList.toggle('demo-tab-inactive', !isForm);
+            demoSubtabForm.setAttribute('aria-selected', String(isForm));
+          }
+          if (demoSubtabRecap) {
+            demoSubtabRecap.classList.toggle('demo-tab-active', !isForm);
+            demoSubtabRecap.classList.toggle('demo-tab-inactive', isForm);
+            demoSubtabRecap.setAttribute('aria-selected', String(!isForm));
+          }
+        }
+
+        const demoPanels = {
+          order: document.getElementById('demo-panel-order'),
+          cashier: document.getElementById('demo-panel-cashier'),
+          data: document.getElementById('demo-panel-data')
+        };
+        const demoTabButtons = document.querySelectorAll('.demo-tab[data-demo-tab]');
+
+        function renderDemoTabs() {
+          Object.keys(demoPanels).forEach(function (key) {
+            if (demoPanels[key]) demoPanels[key].classList.toggle('hidden', demoState.activeTab !== key);
+          });
+          demoTabButtons.forEach(function (btn) {
+            const active = btn.getAttribute('data-demo-tab') === demoState.activeTab;
+            btn.classList.toggle('demo-tab-active', active);
+            btn.classList.toggle('demo-tab-inactive', !active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+        }
+
+        demoTabButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            demoState.activeTab = btn.getAttribute('data-demo-tab');
+            renderDemoTabs();
+          });
+        });
+        if (demoSubtabForm) demoSubtabForm.addEventListener('click', function () { demoState.orderMobileView = 'form'; renderDemoMobileOrderView(); });
+        if (demoSubtabRecap) demoSubtabRecap.addEventListener('click', function () { demoState.orderMobileView = 'recap'; renderDemoMobileOrderView(); });
+
+        if (demoCreateOrderBtn) {
+          demoCreateOrderBtn.addEventListener('click', function () {
+            const lines = demoOrderLines();
+            if (lines.length === 0) return;
+            const total = lines.reduce(function (sum, line) { return sum + line.subtotal; }, 0);
+            const summary = lines.map(function (line) { return line.qty + '× ' + line.product.name; }).join(', ');
+            const newId = '#ORD-' + demoState.order.nextSeq;
+            demoState.order.nextSeq += 1;
+            demoState.order.lastAddedId = newId;
+            demoState.order.orders.unshift({ id: newId, customer: null, summary: summary, total: total, statusKey: 'demo.waitingConfirm' });
+            renderDemoRecap();
+            demoState.orderMobileView = 'recap';
+            renderDemoMobileOrderView();
+            if (demoFlashTimer) clearTimeout(demoFlashTimer);
+            demoFlashTimer = setTimeout(function () { demoState.order.lastAddedId = null; renderDemoRecap(); }, 1900);
+          });
+        }
+
+        function resetDemoTab() {
+          if (demoState.activeTab === 'order') {
+            demoState.order = freshOrderState();
+            demoState.orderMobileView = 'form';
+            renderDemoProducts();
+            renderDemoOrderSummary();
+            renderDemoRecap();
+            renderDemoMobileOrderView();
+          }
+        }
+        if (demoResetBtn) demoResetBtn.addEventListener('click', resetDemoTab);
+
+        langButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            demoLang = btn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'id';
+            renderDemoOrderSummary();
+            renderDemoRecap();
+          });
+        });
+
+        renderDemoProducts();
+        renderDemoOrderSummary();
+        renderDemoRecap();
+        renderDemoTabs();
+        renderDemoMobileOrderView();
+      }
     })();
   </script>
 </body>

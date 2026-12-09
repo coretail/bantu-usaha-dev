@@ -545,15 +545,55 @@
           </div>
         </div>
 
-        <div id="demo-panel-cashier" class="hidden p-6 text-center sm:p-10">
-          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="demo.cashierTitle">Kasir &amp; Penjualan</h3>
-          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500" data-i18n="demo.comingSoon">Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.</p>
+        <div id="demo-panel-cashier" class="hidden p-4 sm:p-6">
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div id="demo-kpi-revenue" class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.kpiRevenue">Omzet Hari Ini</p>
+              <p id="demo-kpi-revenue-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">Rp 0</p>
+            </div>
+            <div id="demo-kpi-transactions" class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.kpiTransactions">Transaksi</p>
+              <p id="demo-kpi-transactions-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">0</p>
+            </div>
+            <div id="demo-kpi-bestseller" class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.kpiBestSeller">Terlaris</p>
+              <p id="demo-kpi-bestseller-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">—</p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-5">
+            <div class="lg:col-span-3">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.quickAddTitle">Produk Cepat</h3>
+              <p class="mt-1 text-sm text-slate-500" data-i18n="demo.quickAddHint">Klik untuk menambah ke keranjang.</p>
+              <div id="demo-cashier-products" class="mt-3 grid grid-cols-2 gap-3"></div>
+            </div>
+            <div class="lg:col-span-2">
+              <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.cartTitle">Keranjang</h3>
+              <div id="demo-cashier-cart" class="mt-3 space-y-2"></div>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
+                <span class="text-sm font-semibold text-slate-600" data-i18n="demo.totalLabel">Total Tagihan</span>
+                <span id="demo-cashier-total" class="font-display text-lg font-extrabold text-slate-900">Rp 0</span>
+              </div>
+              <button id="demo-cashier-pay-btn" type="button" class="mt-3 min-h-[44px] w-full rounded-xl bg-[#0284c7] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:bg-[#0369a1] disabled:cursor-not-allowed disabled:opacity-40" data-i18n="demo.payButton">Catat Lunas</button>
+            </div>
+          </div>
+
+          <h3 class="mt-6 font-display text-base font-bold text-slate-900" data-i18n="demo.recentTxTitle">Transaksi Terbaru</h3>
+          <div id="demo-cashier-history" class="mt-3 space-y-2.5"></div>
         </div>
 
         <div id="demo-panel-data" class="hidden p-6 text-center sm:p-10">
           <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="demo.dataTitle">Olah Data Otomatis</h3>
           <p class="mx-auto mt-2 max-w-md text-sm text-slate-500" data-i18n="demo.comingSoon">Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.</p>
         </div>
+      </div>
+
+      <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+        <p class="font-display text-base font-bold text-slate-900" data-i18n="demo.ctaText">Mau alur kayak gini disesuaikan dengan cara kerja usahamu?</p>
+        <a id="demo-wa-cta" href="https://wa.me/6285714669144?text=Halo%20BantuUsaha%2C%20saya%20habis%20coba%20demo%20Form%20Order%20WA%20dan%20tertarik%20bikin%20sistem%20serupa%20untuk%20usaha%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0284c7] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:bg-[#0369a1] sm:w-auto">
+          <span data-i18n="demo.ctaButton">Konsultasi Gratis via WA</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1186,7 +1226,23 @@
           'demo.newCustomer': 'Pelanggan Baru',
           'demo.emptyOrder': 'Pilih minimal 1 produk untuk membuat ringkasan.',
           'demo.waGreeting': 'Halo, saya mau pesan:',
-          'demo.waTotal': 'Total'
+          'demo.waTotal': 'Total',
+          'demo.kpiRevenue': 'Omzet Hari Ini',
+          'demo.kpiTransactions': 'Transaksi',
+          'demo.kpiBestSeller': 'Terlaris',
+          'demo.quickAddTitle': 'Produk Cepat',
+          'demo.quickAddHint': 'Klik untuk menambah ke keranjang.',
+          'demo.addToCart': '+ Tambah',
+          'demo.cartTitle': 'Keranjang',
+          'demo.cartEmpty': 'Keranjang kosong — klik produk untuk menambah.',
+          'demo.payButton': 'Catat Lunas',
+          'demo.paidBadge': 'Lunas',
+          'demo.recentTxTitle': 'Transaksi Terbaru',
+          'demo.ctaText': 'Mau alur kayak gini disesuaikan dengan cara kerja usahamu?',
+          'demo.ctaButton': 'Konsultasi Gratis via WA',
+          'demo.waOrder': 'Halo BantuUsaha, saya habis coba demo Form Order WA dan tertarik bikin sistem serupa untuk usaha saya.',
+          'demo.waCashier': 'Halo BantuUsaha, saya habis coba demo Kasir & Penjualan, mau tanya-tanya soal aplikasinya.',
+          'demo.waData': 'Halo BantuUsaha, saya tertarik otomasi olah data seperti di demo website BantuUsaha.'
         },
         en: {
           'links.wa': 'https://wa.me/6285714669144?text=Hi%20BantuUsaha.dev%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20building%20a%20custom%20web%20app%20or%20automation%20system%20for%20my%20business.',
@@ -1318,7 +1374,23 @@
           'demo.newCustomer': 'New Customer',
           'demo.emptyOrder': 'Select at least 1 product to create a summary.',
           'demo.waGreeting': 'Hi, I would like to order:',
-          'demo.waTotal': 'Total'
+          'demo.waTotal': 'Total',
+          'demo.kpiRevenue': "Today's Revenue",
+          'demo.kpiTransactions': 'Transactions',
+          'demo.kpiBestSeller': 'Best Seller',
+          'demo.quickAddTitle': 'Quick Products',
+          'demo.quickAddHint': 'Tap to add to the cart.',
+          'demo.addToCart': '+ Add',
+          'demo.cartTitle': 'Cart',
+          'demo.cartEmpty': 'Cart is empty — tap a product to add it.',
+          'demo.payButton': 'Record as Paid',
+          'demo.paidBadge': 'Paid',
+          'demo.recentTxTitle': 'Recent Transactions',
+          'demo.ctaText': 'Want a flow like this tailored to how your business works?',
+          'demo.ctaButton': 'Free Consultation via WA',
+          'demo.waOrder': "Hi BantuUsaha.dev, I just tried the WA Order form demo and I'm interested in a similar system for my business.",
+          'demo.waCashier': "Hi BantuUsaha.dev, I just tried the Cashier & Sales demo and I'd like to ask about the app.",
+          'demo.waData': "Hi BantuUsaha.dev, I'm interested in data automation like the one in the BantuUsaha.dev demo."
         }
       };
 
@@ -1431,6 +1503,15 @@
       const demoRecapPanel = document.getElementById('demo-order-recap-panel');
       const demoSubtabForm = document.getElementById('demo-subtab-form');
       const demoSubtabRecap = document.getElementById('demo-subtab-recap');
+      const demoCashierProducts = document.getElementById('demo-cashier-products');
+      const demoCashierCart = document.getElementById('demo-cashier-cart');
+      const demoCashierTotal = document.getElementById('demo-cashier-total');
+      const demoCashierPayBtn = document.getElementById('demo-cashier-pay-btn');
+      const demoCashierHistory = document.getElementById('demo-cashier-history');
+      const demoKpiRevenueValue = document.getElementById('demo-kpi-revenue-value');
+      const demoKpiTransactionsValue = document.getElementById('demo-kpi-transactions-value');
+      const demoKpiBestSellerValue = document.getElementById('demo-kpi-bestseller-value');
+      const demoWaCta = document.getElementById('demo-wa-cta');
 
       if (demoProductList && demoRecapList) {
         const DEMO_PRODUCTS = [
@@ -1464,7 +1545,20 @@
           };
         }
 
-        const demoState = { activeTab: 'order', orderMobileView: 'form', order: freshOrderState() };
+        function freshCashierState() {
+          return {
+            cart: {},
+            nextSeq: 2082,
+            lastAddedId: null,
+            transactions: [
+              { id: '#TRX-2081', items: { 'nasi-box-geprek': 2 }, total: 50000 },
+              { id: '#TRX-2080', items: { 'es-kopi-susu': 1, 'pisang-goreng-coklat': 1 }, total: 33000 },
+              { id: '#TRX-2079', items: { 'nasi-box-bakar': 1 }, total: 28000 }
+            ]
+          };
+        }
+
+        const demoState = { activeTab: 'order', orderMobileView: 'form', order: freshOrderState(), cashier: freshCashierState() };
 
         function demoOrderLines() {
           return DEMO_PRODUCTS.map(function (product) {
@@ -1634,10 +1728,159 @@
           });
         }
 
+        // --- Fase 2: Kasir & Penjualan + Dynamic WA CTA ---
+        let demoCashierFlashTimer = null;
+        function demoCashierLines() {
+          return DEMO_PRODUCTS.map(function (product) {
+            const qty = demoState.cashier.cart[product.id] || 0;
+            return { product: product, qty: qty, subtotal: qty * product.price };
+          }).filter(function (line) { return line.qty > 0; });
+        }
+        function demoTxSummary(items) {
+          return DEMO_PRODUCTS.filter(function (p) { return items[p.id] > 0; }).map(function (p) { return items[p.id] + '× ' + p.name; }).join(', ');
+        }
+        function renderCashierKpis(flash) {
+          if (!demoKpiRevenueValue) return;
+          const txs = demoState.cashier.transactions;
+          const revenue = txs.reduce(function (sum, tx) { return sum + tx.total; }, 0);
+          demoKpiRevenueValue.textContent = demoFmt(revenue);
+          if (demoKpiTransactionsValue) demoKpiTransactionsValue.textContent = String(txs.length);
+          if (demoKpiBestSellerValue) {
+            let best = null;
+            DEMO_PRODUCTS.forEach(function (product) {
+              const sold = txs.reduce(function (sum, tx) { return sum + (tx.items[product.id] || 0); }, 0);
+              if (sold > 0 && (!best || sold > best.qty)) best = { product: product, qty: sold };
+            });
+            demoKpiBestSellerValue.textContent = best ? best.product.name + ' ×' + best.qty : '—';
+            demoKpiBestSellerValue.title = demoKpiBestSellerValue.textContent;
+          }
+          ['demo-kpi-revenue', 'demo-kpi-transactions', 'demo-kpi-bestseller'].forEach(function (id) {
+            const card = document.getElementById(id);
+            if (card) card.classList.toggle('demo-flash', !!flash);
+          });
+        }
+        function renderCashierProducts() {
+          if (!demoCashierProducts) return;
+          demoCashierProducts.innerHTML = '';
+          DEMO_PRODUCTS.forEach(function (product) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'min-h-[44px] rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-left transition hover:border-sky-400 hover:bg-sky-50';
+            btn.setAttribute('aria-label', demoT('demo.addToCart') + ' ' + product.name);
+            const name = document.createElement('p');
+            name.className = 'text-sm font-semibold text-slate-900';
+            name.textContent = product.name;
+            const price = document.createElement('p');
+            price.className = 'mt-0.5 text-xs text-slate-500';
+            price.textContent = demoFmt(product.price);
+            const add = document.createElement('p');
+            add.className = 'mt-2 text-xs font-bold text-sky-700';
+            add.textContent = demoT('demo.addToCart');
+            btn.appendChild(name);
+            btn.appendChild(price);
+            btn.appendChild(add);
+            btn.addEventListener('click', function () {
+              const current = demoState.cashier.cart[product.id] || 0;
+              demoState.cashier.cart[product.id] = Math.min(99, current + 1);
+              renderCashierCart();
+            });
+            demoCashierProducts.appendChild(btn);
+          });
+        }
+        function renderCashierCart() {
+          if (!demoCashierCart) return;
+          const lines = demoCashierLines();
+          const total = lines.reduce(function (sum, line) { return sum + line.subtotal; }, 0);
+          demoCashierCart.innerHTML = '';
+          if (lines.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'rounded-lg border border-dashed border-slate-300 bg-slate-50/60 p-3 text-sm text-slate-500';
+            empty.textContent = demoT('demo.cartEmpty');
+            demoCashierCart.appendChild(empty);
+          } else {
+            lines.forEach(function (line) {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2';
+              const label = document.createElement('p');
+              label.className = 'min-w-0 text-sm text-slate-700';
+              label.textContent = line.qty + '× ' + line.product.name;
+              const sub = document.createElement('p');
+              sub.className = 'shrink-0 text-sm font-bold text-slate-900';
+              sub.textContent = demoFmt(line.subtotal);
+              row.appendChild(label);
+              row.appendChild(sub);
+              demoCashierCart.appendChild(row);
+            });
+          }
+          if (demoCashierTotal) demoCashierTotal.textContent = demoFmt(total);
+          if (demoCashierPayBtn) demoCashierPayBtn.disabled = lines.length === 0;
+        }
+        function renderCashierHistory() {
+          if (!demoCashierHistory) return;
+          demoCashierHistory.innerHTML = '';
+          demoState.cashier.transactions.slice(0, 4).forEach(function (tx) {
+            const row = document.createElement('div');
+            row.className = 'flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3' + (tx.id === demoState.cashier.lastAddedId ? ' demo-flash' : '');
+            const left = document.createElement('div');
+            left.className = 'min-w-0';
+            const title = document.createElement('p');
+            title.className = 'text-sm font-semibold text-slate-900';
+            title.textContent = tx.id;
+            const summary = document.createElement('p');
+            summary.className = 'mt-0.5 text-xs leading-relaxed text-slate-500';
+            summary.textContent = demoTxSummary(tx.items);
+            left.appendChild(title);
+            left.appendChild(summary);
+            const right = document.createElement('div');
+            right.className = 'shrink-0 text-right';
+            const total = document.createElement('p');
+            total.className = 'text-sm font-bold text-slate-900';
+            total.textContent = demoFmt(tx.total);
+            const badge = document.createElement('span');
+            badge.className = 'mt-1 inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800';
+            badge.textContent = demoT('demo.paidBadge');
+            right.appendChild(total);
+            right.appendChild(badge);
+            row.appendChild(left);
+            row.appendChild(right);
+            demoCashierHistory.appendChild(row);
+          });
+        }
+        function recordCashierSale() {
+          const lines = demoCashierLines();
+          if (lines.length === 0) return;
+          const total = lines.reduce(function (sum, line) { return sum + line.subtotal; }, 0);
+          const items = {};
+          lines.forEach(function (line) { items[line.product.id] = line.qty; });
+          const newId = '#TRX-' + demoState.cashier.nextSeq;
+          demoState.cashier.nextSeq += 1;
+          demoState.cashier.lastAddedId = newId;
+          demoState.cashier.transactions.unshift({ id: newId, items: items, total: total });
+          demoState.cashier.cart = {};
+          renderCashierCart();
+          renderCashierHistory();
+          renderCashierKpis(true);
+          if (demoCashierFlashTimer) clearTimeout(demoCashierFlashTimer);
+          demoCashierFlashTimer = setTimeout(function () {
+            demoState.cashier.lastAddedId = null;
+            renderCashierHistory();
+            renderCashierKpis(false);
+          }, 1900);
+        }
+        if (demoCashierPayBtn) demoCashierPayBtn.addEventListener('click', recordCashierSale);
+
+        function updateDemoWaCta() {
+          if (!demoWaCta) return;
+          const keyByTab = { order: 'demo.waOrder', cashier: 'demo.waCashier', data: 'demo.waData' };
+          const message = demoT(keyByTab[demoState.activeTab] || 'demo.waOrder');
+          demoWaCta.setAttribute('href', 'https://wa.me/6285714669144?text=' + encodeURIComponent(message));
+        }
+
         demoTabButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
             demoState.activeTab = btn.getAttribute('data-demo-tab');
             renderDemoTabs();
+            updateDemoWaCta();
           });
         });
         if (demoSubtabForm) demoSubtabForm.addEventListener('click', function () { demoState.orderMobileView = 'form'; renderDemoMobileOrderView(); });
@@ -1669,6 +1912,12 @@
             renderDemoOrderSummary();
             renderDemoRecap();
             renderDemoMobileOrderView();
+          } else if (demoState.activeTab === 'cashier') {
+            demoState.cashier = freshCashierState();
+            renderCashierKpis(false);
+            renderCashierProducts();
+            renderCashierCart();
+            renderCashierHistory();
           }
         }
         if (demoResetBtn) demoResetBtn.addEventListener('click', resetDemoTab);
@@ -1678,6 +1927,10 @@
             demoLang = btn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'id';
             renderDemoOrderSummary();
             renderDemoRecap();
+            renderCashierProducts();
+            renderCashierCart();
+            renderCashierHistory();
+            updateDemoWaCta();
           });
         });
 
@@ -1686,6 +1939,11 @@
         renderDemoRecap();
         renderDemoTabs();
         renderDemoMobileOrderView();
+        renderCashierKpis(false);
+        renderCashierProducts();
+        renderCashierCart();
+        renderCashierHistory();
+        updateDemoWaCta();
       }
     })();
   </script>

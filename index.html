@@ -104,6 +104,10 @@
       animation: demo-flash 1.8s ease-out;
     }
 
+    .demo-chart-bar {
+      transition: width 0.6s ease;
+    }
+
     @media (max-width: 767px) {
       .demo-mobile-hidden {
         display: none !important;
@@ -582,9 +586,67 @@
           <div id="demo-cashier-history" class="mt-3 space-y-2.5"></div>
         </div>
 
-        <div id="demo-panel-data" class="hidden p-6 text-center sm:p-10">
-          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="demo.dataTitle">Olah Data Otomatis</h3>
-          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500" data-i18n="demo.comingSoon">Demo ini menyusul pada fase berikutnya — coba Form Order WA dulu.</p>
+        <div id="demo-panel-data" class="hidden p-4 sm:p-6">
+          <div id="demo-data-raw-view">
+            <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.dataTitle">Olah Data Otomatis</h3>
+            <p class="mt-1 text-sm text-slate-500" data-i18n="demo.dataRawHint">Data mentah dari spreadsheet — format tanggal campur aduk, kategori dan status belum rapi.</p>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full min-w-[560px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawDate">Tanggal</th>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawProduct">Produk</th>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawCategory">Kategori</th>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawQty">Qty</th>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawTotal">Total</th>
+                    <th class="px-3 py-2.5 font-bold" data-i18n="demo.rawStatus">Status (Mentah)</th>
+                  </tr>
+                </thead>
+                <tbody id="demo-data-raw-body" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+            <button id="demo-data-process-btn" type="button" class="mt-4 min-h-[44px] w-full rounded-xl bg-[#0284c7] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:bg-[#0369a1] sm:w-auto" data-i18n="demo.processButton">Rapikan &amp; Buat Laporan</button>
+          </div>
+
+          <div id="demo-data-report-view" class="hidden">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-bold text-slate-900" data-i18n="demo.reportTitle">Laporan Ringkas</h3>
+                <p class="mt-1 text-sm text-slate-500" data-i18n="demo.reportSubtitle">Data sudah dikelompokkan per kategori; sisa stok diperiksa otomatis.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="demo-data-view-raw-btn" type="button" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 transition hover:border-sky-500 hover:text-sky-700 sm:min-h-0 sm:py-2" data-i18n="demo.viewRaw">Lihat Data Mentah</button>
+                <button id="demo-data-export-btn" type="button" class="inline-flex min-h-[44px] items-center rounded-lg border border-sky-600 bg-white px-3 text-xs font-bold text-sky-700 transition hover:bg-sky-50 sm:min-h-0 sm:py-2" data-i18n="demo.exportButton">Export Ringkasan</button>
+              </div>
+            </div>
+            <p id="demo-data-export-status" class="mt-2 hidden text-xs font-semibold text-emerald-700"></p>
+
+            <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+              <div class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.reportRevenue">Total Penjualan</p>
+                <p id="demo-data-rev-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">Rp 0</p>
+              </div>
+              <div class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.reportPaid">Baris Lunas</p>
+                <p id="demo-data-paid-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">0/0</p>
+              </div>
+              <div class="min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs" data-i18n="demo.reportRows">Baris Terdata</p>
+                <p id="demo-data-rows-value" class="mt-1 truncate font-display text-sm font-extrabold text-slate-900 sm:text-xl">0</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+              <div>
+                <h4 class="font-display text-sm font-bold text-slate-900" data-i18n="demo.salesByCategory">Penjualan per Kategori</h4>
+                <div id="demo-data-chart" class="mt-3 space-y-4"></div>
+              </div>
+              <div>
+                <h4 class="font-display text-sm font-bold text-slate-900" data-i18n="demo.lowStockTitle">Sisa Stok</h4>
+                <div id="demo-data-stock-list" class="mt-3 space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1242,7 +1304,32 @@
           'demo.ctaButton': 'Konsultasi Gratis via WA',
           'demo.waOrder': 'Halo BantuUsaha, saya habis coba demo Form Order WA dan tertarik bikin sistem serupa untuk usaha saya.',
           'demo.waCashier': 'Halo BantuUsaha, saya habis coba demo Kasir & Penjualan, mau tanya-tanya soal aplikasinya.',
-          'demo.waData': 'Halo BantuUsaha, saya tertarik otomasi olah data seperti di demo website BantuUsaha.'
+          'demo.waData': 'Halo BantuUsaha, saya tertarik otomasi olah data seperti di demo website BantuUsaha.',
+          'demo.dataRawHint': 'Data mentah dari spreadsheet — format tanggal campur aduk, kategori dan status belum rapi.',
+          'demo.processButton': 'Rapikan & Buat Laporan',
+          'demo.rawDate': 'Tanggal',
+          'demo.rawProduct': 'Produk',
+          'demo.rawCategory': 'Kategori',
+          'demo.rawQty': 'Qty',
+          'demo.rawTotal': 'Total',
+          'demo.rawStatus': 'Status (Mentah)',
+          'demo.reportTitle': 'Laporan Ringkas',
+          'demo.reportSubtitle': 'Data sudah dikelompokkan per kategori; sisa stok diperiksa otomatis.',
+          'demo.viewRaw': 'Lihat Data Mentah',
+          'demo.exportButton': 'Export Ringkasan',
+          'demo.exportDone': 'Ringkasan terunduh sebagai CSV.',
+          'demo.reportRevenue': 'Total Penjualan',
+          'demo.reportPaid': 'Baris Lunas',
+          'demo.reportRows': 'Baris Terdata',
+          'demo.salesByCategory': 'Penjualan per Kategori',
+          'demo.lowStockTitle': 'Sisa Stok',
+          'demo.stockLow': 'Stok Menipis',
+          'demo.stockSafe': 'Stok Aman',
+          'demo.stockLeft': 'Sisa',
+          'demo.catHeavy': 'Makanan Berat',
+          'demo.catDrink': 'Minuman',
+          'demo.catSnack': 'Camilan',
+          'demo.expSummary': 'Ringkasan'
         },
         en: {
           'links.wa': 'https://wa.me/6285714669144?text=Hi%20BantuUsaha.dev%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20building%20a%20custom%20web%20app%20or%20automation%20system%20for%20my%20business.',
@@ -1390,7 +1477,32 @@
           'demo.ctaButton': 'Free Consultation via WA',
           'demo.waOrder': "Hi BantuUsaha.dev, I just tried the WA Order form demo and I'm interested in a similar system for my business.",
           'demo.waCashier': "Hi BantuUsaha.dev, I just tried the Cashier & Sales demo and I'd like to ask about the app.",
-          'demo.waData': "Hi BantuUsaha.dev, I'm interested in data automation like the one in the BantuUsaha.dev demo."
+          'demo.waData': "Hi BantuUsaha.dev, I'm interested in data automation like the one in the BantuUsaha.dev demo.",
+          'demo.dataRawHint': 'Raw spreadsheet data — mixed date formats, messy categories and statuses.',
+          'demo.processButton': 'Clean Up & Build Report',
+          'demo.rawDate': 'Date',
+          'demo.rawProduct': 'Product',
+          'demo.rawCategory': 'Category',
+          'demo.rawQty': 'Qty',
+          'demo.rawTotal': 'Total',
+          'demo.rawStatus': 'Status (Raw)',
+          'demo.reportTitle': 'Summary Report',
+          'demo.reportSubtitle': 'Data grouped by category; remaining stock checked automatically.',
+          'demo.viewRaw': 'View Raw Data',
+          'demo.exportButton': 'Export Summary',
+          'demo.exportDone': 'Summary downloaded as CSV.',
+          'demo.reportRevenue': 'Total Sales',
+          'demo.reportPaid': 'Paid Rows',
+          'demo.reportRows': 'Rows Recorded',
+          'demo.salesByCategory': 'Sales by Category',
+          'demo.lowStockTitle': 'Remaining Stock',
+          'demo.stockLow': 'Low Stock',
+          'demo.stockSafe': 'In Stock',
+          'demo.stockLeft': 'Remaining',
+          'demo.catHeavy': 'Main Dishes',
+          'demo.catDrink': 'Drinks',
+          'demo.catSnack': 'Snacks',
+          'demo.expSummary': 'Summary'
         }
       };
 
@@ -1512,13 +1624,25 @@
       const demoKpiTransactionsValue = document.getElementById('demo-kpi-transactions-value');
       const demoKpiBestSellerValue = document.getElementById('demo-kpi-bestseller-value');
       const demoWaCta = document.getElementById('demo-wa-cta');
+      const demoDataRawView = document.getElementById('demo-data-raw-view');
+      const demoDataReportView = document.getElementById('demo-data-report-view');
+      const demoDataRawBody = document.getElementById('demo-data-raw-body');
+      const demoDataProcessBtn = document.getElementById('demo-data-process-btn');
+      const demoDataViewRawBtn = document.getElementById('demo-data-view-raw-btn');
+      const demoDataExportBtn = document.getElementById('demo-data-export-btn');
+      const demoDataExportStatus = document.getElementById('demo-data-export-status');
+      const demoDataRevValue = document.getElementById('demo-data-rev-value');
+      const demoDataPaidValue = document.getElementById('demo-data-paid-value');
+      const demoDataRowsValue = document.getElementById('demo-data-rows-value');
+      const demoDataChart = document.getElementById('demo-data-chart');
+      const demoDataStockList = document.getElementById('demo-data-stock-list');
 
       if (demoProductList && demoRecapList) {
         const DEMO_PRODUCTS = [
-          { id: 'nasi-box-geprek', name: 'Nasi Box Ayam Geprek', price: 25000 },
-          { id: 'es-kopi-susu', name: 'Es Kopi Susu Gula Aren', price: 18000 },
-          { id: 'pisang-goreng-coklat', name: 'Pisang Goreng Coklat (isi 4)', price: 15000 },
-          { id: 'nasi-box-bakar', name: 'Nasi Box Ayam Bakar', price: 28000 }
+          { id: 'nasi-box-geprek', name: 'Nasi Box Ayam Geprek', price: 25000, categoryKey: 'demo.catHeavy', stock: 14 },
+          { id: 'es-kopi-susu', name: 'Es Kopi Susu Gula Aren', price: 18000, categoryKey: 'demo.catDrink', stock: 3 },
+          { id: 'pisang-goreng-coklat', name: 'Pisang Goreng Coklat (isi 4)', price: 15000, categoryKey: 'demo.catSnack', stock: 8 },
+          { id: 'nasi-box-bakar', name: 'Nasi Box Ayam Bakar', price: 28000, categoryKey: 'demo.catHeavy', stock: 2 }
         ];
         const demoCurrency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
         let demoLang = initialLang;
@@ -1558,7 +1682,17 @@
           };
         }
 
-        const demoState = { activeTab: 'order', orderMobileView: 'form', order: freshOrderState(), cashier: freshCashierState() };
+        const DEMO_RAW_ROWS = [
+          { dateRaw: '09/12/2026', productId: 'nasi-box-geprek', categoryRaw: 'makanan', qty: 2, totalRaw: '50rb', statusRaw: 'lunas' },
+          { dateRaw: '9-12-2026', productId: 'es-kopi-susu', categoryRaw: 'Minuman ', qty: 3, totalRaw: '54.000', statusRaw: 'LUNAS ' },
+          { dateRaw: 'Dec 9, 2026', productId: 'pisang-goreng-coklat', categoryRaw: 'CAMILAN', qty: 1, totalRaw: '15000', statusRaw: 'belum bayar' },
+          { dateRaw: '09.12.26', productId: 'nasi-box-bakar', categoryRaw: 'Makanan Berat', qty: 1, totalRaw: '28rb', statusRaw: 'Lunas' },
+          { dateRaw: '2026/12/09', productId: 'es-kopi-susu', categoryRaw: 'minuman', qty: 2, totalRaw: '36.000', statusRaw: 'lunas' },
+          { dateRaw: '9 Des 26', productId: 'nasi-box-geprek', categoryRaw: 'makanan', qty: 1, totalRaw: '25rb', statusRaw: 'proses' }
+        ];
+        function freshDataState() { return { processed: false }; }
+
+        const demoState = { activeTab: 'order', orderMobileView: 'form', order: freshOrderState(), cashier: freshCashierState(), data: freshDataState() };
 
         function demoOrderLines() {
           return DEMO_PRODUCTS.map(function (product) {
@@ -1869,6 +2003,162 @@
         }
         if (demoCashierPayBtn) demoCashierPayBtn.addEventListener('click', recordCashierSale);
 
+        // --- Fase 3: Olah Data Otomatis ---
+        function demoIsPaidRow(row) { return /lunas/i.test(row.statusRaw); }
+        function demoDataCategoryKeys() {
+          const keys = [];
+          DEMO_PRODUCTS.forEach(function (p) { if (keys.indexOf(p.categoryKey) === -1) keys.push(p.categoryKey); });
+          return keys;
+        }
+        function demoDataAggregates() {
+          const byCategory = {};
+          demoDataCategoryKeys().forEach(function (key) { byCategory[key] = 0; });
+          let totalSales = 0;
+          let paidCount = 0;
+          DEMO_RAW_ROWS.forEach(function (row) {
+            const product = demoProductById(row.productId);
+            if (!product) return;
+            const amount = row.qty * product.price;
+            totalSales += amount;
+            byCategory[product.categoryKey] += amount;
+            if (demoIsPaidRow(row)) paidCount += 1;
+          });
+          return { byCategory: byCategory, totalSales: totalSales, paidCount: paidCount, rowCount: DEMO_RAW_ROWS.length };
+        }
+        function renderDataRaw() {
+          if (!demoDataRawBody) return;
+          demoDataRawBody.innerHTML = '';
+          DEMO_RAW_ROWS.forEach(function (row) {
+            const product = demoProductById(row.productId);
+            const tr = document.createElement('tr');
+            const cells = [row.dateRaw, product ? product.name : row.productId, row.categoryRaw, String(row.qty), row.totalRaw, row.statusRaw];
+            cells.forEach(function (value, index) {
+              const td = document.createElement('td');
+              td.className = 'whitespace-nowrap px-3 py-2.5 ' + (index === 5 ? 'font-mono-code text-xs text-slate-600' : 'text-slate-800');
+              td.textContent = value;
+              tr.appendChild(td);
+            });
+            demoDataRawBody.appendChild(tr);
+          });
+        }
+        function renderDataReport() {
+          const agg = demoDataAggregates();
+          if (demoDataRevValue) demoDataRevValue.textContent = demoFmt(agg.totalSales);
+          if (demoDataPaidValue) demoDataPaidValue.textContent = agg.paidCount + '/' + agg.rowCount;
+          if (demoDataRowsValue) demoDataRowsValue.textContent = String(agg.rowCount);
+          if (demoDataChart) {
+            demoDataChart.innerHTML = '';
+            const maxAmount = Math.max.apply(null, demoDataCategoryKeys().map(function (key) { return agg.byCategory[key]; }).concat([0]));
+            demoDataCategoryKeys().forEach(function (key) {
+              const amount = agg.byCategory[key];
+              const wrapper = document.createElement('div');
+              const labelRow = document.createElement('div');
+              labelRow.className = 'flex items-center justify-between gap-3 text-sm';
+              const label = document.createElement('span');
+              label.className = 'font-semibold text-slate-800';
+              label.textContent = demoT(key);
+              const value = document.createElement('span');
+              value.className = 'shrink-0 font-bold text-slate-900';
+              value.textContent = demoFmt(amount);
+              labelRow.appendChild(label);
+              labelRow.appendChild(value);
+              const track = document.createElement('div');
+              track.className = 'mt-1.5 h-3 overflow-hidden rounded-full bg-slate-100';
+              const bar = document.createElement('div');
+              bar.className = 'demo-chart-bar h-full rounded-full bg-[#0284c7]';
+              bar.style.width = maxAmount > 0 ? String(Math.round((amount / maxAmount) * 100)) + '%' : '0%';
+              track.appendChild(bar);
+              wrapper.appendChild(labelRow);
+              wrapper.appendChild(track);
+              demoDataChart.appendChild(wrapper);
+            });
+          }
+          if (demoDataStockList) {
+            demoDataStockList.innerHTML = '';
+            DEMO_PRODUCTS.slice().sort(function (a, b) { return a.stock - b.stock; }).forEach(function (product) {
+              const isLow = product.stock <= 5;
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3';
+              const left = document.createElement('div');
+              left.className = 'min-w-0';
+              const name = document.createElement('p');
+              name.className = 'text-sm font-semibold text-slate-900';
+              name.textContent = product.name;
+              const leftText = document.createElement('p');
+              leftText.className = 'mt-0.5 text-xs text-slate-500';
+              leftText.textContent = demoT('demo.stockLeft') + ' ' + product.stock + ' • ' + demoT(product.categoryKey);
+              left.appendChild(name);
+              left.appendChild(leftText);
+              const badge = document.createElement('span');
+              badge.className = 'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ' + (isLow ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+              badge.textContent = demoT(isLow ? 'demo.stockLow' : 'demo.stockSafe');
+              row.appendChild(left);
+              row.appendChild(badge);
+              demoDataStockList.appendChild(row);
+            });
+          }
+        }
+        function renderDataView() {
+          const processed = demoState.data.processed;
+          if (demoDataRawView) demoDataRawView.classList.toggle('hidden', processed);
+          if (demoDataReportView) demoDataReportView.classList.toggle('hidden', !processed);
+          if (processed) renderDataReport();
+        }
+        function demoCsvCell(value) {
+          const text = String(value);
+          return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }
+        function exportDataSummaryCsv() {
+          const agg = demoDataAggregates();
+          const lines = [];
+          lines.push(demoCsvCell(demoT('demo.reportTitle')) + ' — BantuUsaha.dev (Demo)');
+          lines.push(demoCsvCell(demoT('demo.rawCategory')) + ',' + demoCsvCell(demoT('demo.reportRevenue') + ' (Rp)'));
+          demoDataCategoryKeys().forEach(function (key) {
+            lines.push(demoCsvCell(demoT(key)) + ',' + agg.byCategory[key]);
+          });
+          lines.push('');
+          lines.push(demoCsvCell(demoT('demo.rawProduct')) + ',' + demoCsvCell(demoT('demo.stockLeft')) + ',' + demoCsvCell(demoT('demo.rawStatus')));
+          DEMO_PRODUCTS.slice().sort(function (a, b) { return a.stock - b.stock; }).forEach(function (product) {
+            lines.push(demoCsvCell(product.name) + ',' + product.stock + ',' + demoCsvCell(demoT(product.stock <= 5 ? 'demo.stockLow' : 'demo.stockSafe')));
+          });
+          lines.push('');
+          lines.push(demoCsvCell(demoT('demo.expSummary')));
+          lines.push(demoCsvCell(demoT('demo.reportRevenue')) + ',' + agg.totalSales);
+          lines.push(demoCsvCell(demoT('demo.reportPaid')) + ',' + agg.paidCount + '/' + agg.rowCount);
+          const csv = '﻿' + lines.join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'ringkasan-demo-bantuusaha.csv';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+          if (demoDataExportStatus) {
+            demoDataExportStatus.textContent = demoT('demo.exportDone');
+            demoDataExportStatus.classList.remove('hidden');
+          }
+        }
+        if (demoDataProcessBtn) {
+          demoDataProcessBtn.addEventListener('click', function () {
+            demoState.data.processed = true;
+            renderDataView();
+            if (demoDataReportView) {
+              demoDataReportView.classList.add('demo-flash');
+              setTimeout(function () { demoDataReportView.classList.remove('demo-flash'); }, 1900);
+            }
+          });
+        }
+        if (demoDataViewRawBtn) {
+          demoDataViewRawBtn.addEventListener('click', function () {
+            demoState.data.processed = false;
+            if (demoDataExportStatus) { demoDataExportStatus.textContent = ''; demoDataExportStatus.classList.add('hidden'); }
+            renderDataView();
+          });
+        }
+        if (demoDataExportBtn) demoDataExportBtn.addEventListener('click', exportDataSummaryCsv);
+
         function updateDemoWaCta() {
           if (!demoWaCta) return;
           const keyByTab = { order: 'demo.waOrder', cashier: 'demo.waCashier', data: 'demo.waData' };
@@ -1918,6 +2208,11 @@
             renderCashierProducts();
             renderCashierCart();
             renderCashierHistory();
+          } else if (demoState.activeTab === 'data') {
+            demoState.data = freshDataState();
+            if (demoDataExportStatus) { demoDataExportStatus.textContent = ''; demoDataExportStatus.classList.add('hidden'); }
+            renderDataRaw();
+            renderDataView();
           }
         }
         if (demoResetBtn) demoResetBtn.addEventListener('click', resetDemoTab);
@@ -1930,6 +2225,8 @@
             renderCashierProducts();
             renderCashierCart();
             renderCashierHistory();
+            renderDataRaw();
+            renderDataView();
             updateDemoWaCta();
           });
         });
@@ -1943,6 +2240,8 @@
         renderCashierProducts();
         renderCashierCart();
         renderCashierHistory();
+        renderDataRaw();
+        renderDataView();
         updateDemoWaCta();
       }
     })();
